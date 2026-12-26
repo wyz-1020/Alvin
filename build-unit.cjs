@@ -1,7 +1,7 @@
 // Run with Node from this folder. All assets stay local.
 const fs=require('fs'),assert=require('node:assert/strict')
 const read=file=>fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'')
-const scripts=['town.js','course.js','diagrams.js','unit.js','dialogue.js','teaching.js','teaching-tools.js','ink-weights.js','ink.js','model-chat.js','voice.js','verification.js','teacher.js','rubric.js','town-points.js','town-view.js','town-report.js','class-sync.js','app.js']
+const scripts=['town.js','course.js','diagrams.js','unit.js','dialogue.js','teaching.js','teaching-tools.js','ink-weights.js','ink.js','model-chat.js','voice-capture.js','voice.js','verification.js','teacher.js','rubric.js','town-points.js','town-evidence.js','town-view.js','town-report.js','class-sync.js','app.js']
 const {UNIT,weeks,unitDiagram}=Function(read('course.js')+'\n'+read('diagrams.js')+'\nreturn {UNIT,weeks,unitDiagram}')()
 const write=(file,data)=>fs.writeFileSync(file,data,'utf8')
 const pad=i=>String(i).padStart(2,'0')

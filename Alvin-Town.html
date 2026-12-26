@@ -169,6 +169,79 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0}h1,h2,h3{font-weight:900;line-height:1.25}li
 #cover .start{font-size:calc(38px*var(--u));font-weight:900;color:#4b2a00;background:var(--amber);border-radius:99px;padding:calc(13px*var(--u)) calc(74px*var(--u)) calc(15px*var(--u));letter-spacing:.14em;text-indent:.14em;box-shadow:0 0 0 calc(6px*var(--u)) #fffaea,0 calc(13px*var(--u)) 0 calc(4px*var(--u)) var(--amberd),0 calc(24px*var(--u)) 30px #3a2a1055;animation:cbtn 2.2s ease-in-out infinite}#cover .start:hover{filter:brightness(1.05)}#cover .start:active{translate:0 5px}@keyframes cbtn{50%{transform:scale(1.035)}}
 #cover .desk{position:absolute;right:26px;top:22px;font-size:16px;font-weight:900;color:#12474f;background:#fffaeae0;border-radius:99px;padding:9px 20px}#cover .desk:hover{background:#fff}
 @media(prefers-reduced-motion:reduce){#cover *{animation:none!important}}
+
+.dictate{display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.35;margin:5px 0 10px}
+.dictate button,.cpWindow .dictate button{display:inline-flex;align-items:center;gap:5px;font:700 15px/1.25 "Microsoft YaHei",sans-serif;border:0;border-radius:18px;color:#fff;background:#087462;padding:9px 13px;min-height:38px;white-space:nowrap;cursor:pointer}
+.dictate [hidden],.cpWindow .dictate [hidden]{display:none}
+.dictate.listening button.micStart{background:#b34723}
+.dictate button.micCancel{background:#f6e5d1;color:#793b22}
+.dictate button.micNumber{background:#ffe09d;color:#684216}
+.dictate button.micFix{background:#def2ea;color:#18534a;font-size:14px}
+.dictate small,.cpWindow .dictate small{font:13px/1.45 "Microsoft YaHei",sans-serif;letter-spacing:0;color:#3f665c;max-width:100%}
+.paper .dictate{margin:0}
+.cpWindow .dictate{margin:0 0 14px}
+.dictate button:disabled{opacity:.65}
+#bar nav #cpAccount{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:15px;color:#15594e;line-height:19px}
+#cpAccount small{display:block;font-size:11px;color:#527569;line-height:14px}
+#cpCount{border-radius:12px;background:#de552d;padding:1px 6px;margin-left:5px;color:white;font-size:13px}
+.cpWindow{margin:auto;width:min(475px,92vw);max-height:86vh;border:0;border-radius:24px;padding:22px 26px;background:#fffcf3;color:#25443e;box-shadow:0 18px 45px #203f4240;overflow:auto;font:16px/1.65 "Microsoft YaHei",sans-serif;touch-action:pan-y}
+.cpWindow::backdrop{background:#173d445e}
+.cpWindow header{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.cpWindow h2{font-size:21px;overflow-wrap:anywhere;margin:0}
+.cpWindow p{margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cpWindow input,.cpWindow textarea{font:inherit;color:#203f36;display:block;width:100%;border:1px solid #cadcd1;padding:10px;border-radius:12px;background:white;margin:6px 0 12px;resize:vertical;user-select:text;touch-action:auto}
+.cpWindow button{border:0;border-radius:13px;font:inherit;cursor:pointer}
+.cpWindow #cpClose{background:#eff1e7;padding:4px 12px;font-size:23px}
+.cpWindow .cpOK,.cpWindow .cpItem{padding:12px 15px;margin-top:10px;display:flex;align-items:center;gap:12px;justify-content:space-between;width:100%;text-align:left;font-weight:bold}
+.cpWindow .cpOK{justify-content:center;background:#126b59;color:white}
+.cpWindow .cpItem,.cpWindow .cpQuestion{color:#214e40;background:#ebf4e9;overflow-wrap:anywhere}
+.cpWindow .cpQuestion{padding:12px;border-radius:12px}
+.cpWindow small{display:block}.cpWindow em{white-space:nowrap;font-style:normal;font-size:14px;color:#16735a}
+.cpWindow #cpError{color:#ac4925;font-size:14px;margin:5px 0}
+@media(max-width:1190px){.cpActive #bar{gap:6px}.cpActive #bar nav{gap:5px}.cpActive #bar nav button{padding:0 10px}.cpActive #bar .medals i{width:27px;height:28px}.cpActive #bar .medals img{width:24px;height:24px}}
+@media(max-width:970px){.cpActive #bar .medals{display:none}.cpActive #bar nav button{font-size:14px}}
+@media(max-width:695px){.cpActive #bar .brand{display:none}.cpActive #bar nav{width:100%;justify-content:center;gap:3px}.cpActive #bar nav button{min-width:34px;height:40px;padding:0 6px;font-size:13px}.cpActive #bar nav .ib{width:36px}.cpActive #bar nav #cpAccount{font-size:12px}.cpActive #bar nav button svg{max-width:20px}.cpActive #bar{left:4px;right:4px}}
+
+.ttProgress,.ttTop,.ttHelper{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ttProgress span{flex:1;white-space:nowrap;border-radius:11px;background:#eee6d3;color:#746444;text-align:center;font-size:14px;font-weight:800;padding:8px 3px}
+.ttProgress .now{background:#127665;color:#fff}.ttProgress .ok{background:#d9efce;color:#256545}
+.ttPanel{font:16px/1.52 "Microsoft YaHei",sans-serif;color:#243f37;overflow-wrap:anywhere}
+.ttPanel p{margin:5px 0;white-space:pre-wrap}
+.ttPanel small{font-size:12px;color:#46685e}
+.ttQuestion,.ttGiven,.ttSuccess,.ttPast{padding:12px 14px;border-radius:16px;background:#fff;margin-bottom:10px}
+.ttQuestion{border:1px solid #d7e8dd;box-shadow:0 3px 0 #e8ead8}
+.ttTop{color:#056556}.ttTop button{margin-left:auto}
+.ttTop button,.ttHelper button,.ttAsk button{padding:7px 13px;border-radius:14px;font-size:15px;font-weight:800;color:#125e56;background:#e0efe8;cursor:pointer}
+.ttHelper button,.ttAsk button{padding:10px 14px;background:#d9eee8}
+.ttPanel button:disabled,.cf button:disabled{opacity:.6;cursor:default}
+.ttGiven{background:#e8f4fb;color:#244b70}.ttMine,.ttPast summary{color:#176c5a}
+.ttRetry{padding:11px 14px;background:#fff0cf;border:1px solid #edce8b;border-radius:14px;margin:8px 0}
+.ttRetry button{background:transparent;color:#76531c;font-size:14px;text-decoration:underline}
+.ttAsk{margin-top:8px;padding:10px;background:white;border-radius:12px}
+.ttAsk input{font:inherit;display:block;width:100%;border-radius:9px;border:1px solid #afcbbd;background:#f9fff9;padding:9px;user-select:text;margin:8px 0}
+.ttPast{font-size:14px}.ttPast summary{cursor:pointer;font-weight:700}
+.ttSuccess{background:#e0f2df}.ttSuccess b{color:#135b45;font-size:19px}
+.ttPanel .ttNotice{color:#9c4b1b;font-size:14px}.ttPanel .note textarea{font-size:16px}
+.ttBody>*{flex-shrink:0}.ttBody .dictate .micNumber{display:none}
+.ttBody .screen:not(.tall) svg{max-height:min(180px,19vh)}
+.ttBody .note textarea{min-height:66px;max-height:88px}
+.ttControls{display:flex;align-items:flex-start;gap:8px;justify-content:space-between;margin-bottom:9px}
+.ttControls .dictate,.ttControls .ttHelper{margin:0;flex:1;gap:3px;justify-content:center;min-width:0}
+.ttControls .dictate small,.ttControls .ttHelper small{font:12px/1.5 "Microsoft YaHei",sans-serif;display:block;width:100%;text-align:center;color:#46685e}
+.ttControls .micStart,.ttControls .ttHelper button{justify-content:center;width:100%;min-height:39px;border-radius:13px}
+.ttControls .micFix,.ttControls .listening .micStart{white-space:normal}
+.ttControls:has(.listening) .ttHelper,.ttControls:has(.micFix:not([hidden])) .ttHelper{display:none}
+.ttControls .listening .micStart{width:auto}
+.ttControls .ttHelper:only-child{flex-direction:row}
+.ttControls .ttHelper:only-child>*{width:auto}
+@media(max-height:640px){.ttControls .ttHelper small,.ttControls .dictate:not(.listening) small{display:none}}
+.ttBody .ttQuestion{padding:9px 12px}
+.ttBody .ttQuestion p{margin-bottom:0}
+.ttExpert{margin:6px 0 12px;padding:14px 16px;border:1px solid #a9d8e7;border-radius:17px;background:#edf9ff;color:#183e58}
+.ttExpert .ttTop{color:#12516b;margin-bottom:3px}
+.ttExpert .ttPlay{background:#cdebf9;color:#174760}
+.ttExpert p{font-size:17px;line-height:1.75;margin:10px 0 0}
+@media(max-width:390px){.ttProgress span{font-size:12px}.ttPanel{font-size:15px}}
 </style>
 </head>
 <body>
@@ -968,13 +1041,19 @@ const Workshop = (() => {
   const steps = i => `<div class="steps">${SETS.map((_, k) => `<i class="${item(k).stage === 'done' ? 'ok' : k === i ? 'now' : ''}"></i>`).join('')}</div>`;
   function side(i) {
     const K = SETS[i], q = item(i), e = $('.side'), head = `<header class="ch"><span class="no">${i + 1}</span><div><h2>${K.title}</h2><small>来自花园的${K.name}</small></div></header>`;
+    if(q.stage!=='play'&&TownTalk.isActive(q)){
+      return TownTalk.mount({e,key:'puzzle.'+K.id,q,head,top:steps(i),nextLabel:i<2?'拼下一块':'工坊修好了',
+        next:()=>{if(i<2)show(i+1);else Town.show()},
+        done:()=>{q.stage='done';q.draft='';G().save();G().snd.good();sparkle();side(i);tell(K.reply,'happy')},
+        speak:(r,retry,opening)=>tell(r===2?retry||opening:retry?'这一步我还没听懂，能再教我一次吗？':r===1?'拼好了，你发现了什么？':'能用刚才的办法再教我一次吗？','puzzle')})
+    }
     let b = `<p class="ask">${K.ask}</p>`;
     if (q.stage === 'play') b += `<p class="cut">${K.turn ? '点一下转一转，拖过去拼起来。' : '拖动剪下的角，拼到右边。'}</p>`;
     else if (q.stage === 'say') b += `<div class="yes"><b>拼成了${K.made}！</b></div><label class="note big"><span>${K.say}</span><textarea id="pw" rows="4" maxlength="200" placeholder="我发现……">${esc(q.draft)}</textarea></label><div class="words">${K.words.map(w => `<button type="button" data-w="${w}">${w}</button>`).join('')}</div><button class="go" data-go>讲给艾文听</button>`;
     else b += `${found(i)}<p class="sumline">${K.sum}</p><button class="go" data-next>${i < 2 ? '拼下一块' : '工坊修好了'}</button>`;
     e.innerHTML = head + `<div class="cb">${steps(i)}${b}</div>`;
-    const t = e.querySelector('#pw'); if (t) { t.oninput = () => { q.draft = t.value; G().save(); }; e.querySelectorAll('[data-w]').forEach(w => w.onclick = () => { G().snd.tap(); const p = t.selectionStart ?? t.value.length; t.value = t.value.slice(0, p) + w.dataset.w + t.value.slice(p); t.focus({ preventScroll: true }); t.selectionStart = t.selectionEnd = p + w.dataset.w.length; t.oninput(); }); }
-    const go = e.querySelector('[data-go]'); if (go) go.onclick = () => { const why = t.value.trim(); if (why.length < 4) { t.classList.remove('miss'); void t.offsetWidth; t.classList.add('miss'); return G().toast('多说一点，艾文才听得懂'); } rec(i, 'say', { why }); q.stage = 'done'; q.draft = ''; G().save(); G().snd.good(); side(i); tell(K.reply, 'happy'); };
+    const t = e.querySelector('#pw'); if (t) { TownVoice.bind(t, q); t.oninput = () => { q.draft = t.value; G().save(); }; e.querySelectorAll('[data-w]').forEach(w => w.onclick = () => { G().snd.tap(); const p = t.selectionStart ?? t.value.length; t.value = t.value.slice(0, p) + w.dataset.w + t.value.slice(p); t.focus({ preventScroll: true }); t.selectionStart = t.selectionEnd = p + w.dataset.w.length; t.oninput(); }); }
+    const go = e.querySelector('[data-go]'); if (go) go.onclick = () => { const why = t.value.trim(); if (why.length < 4) { t.classList.remove('miss'); void t.offsetWidth; t.classList.add('miss'); return G().toast('多说一点，艾文才听得懂'); } rec(i, 'say', { why, ...TownVoice.stamp(t) }); q.stage = 'done'; q.draft = ''; G().save(); G().snd.good(); side(i); tell(K.reply, 'happy'); };
     const nx = e.querySelector('[data-next]'); if (nx) nx.onclick = () => { G().snd.tap(); if (i < 2) return show(i + 1); G().snd.big(); Town.show(); };
   }
   function menu() { // 三块都拼好以后再来
@@ -1207,10 +1286,16 @@ const Lite = (() => {
   }
   function card() {
     const p = BY[at], t = p.items[no], q = S(at).items[no], d = q.draft, e = $('.side'), k = K(); let body = '', foot = '';
+    if(TownTalk.isActive(q)){
+      return TownTalk.mount({e,key:p.id+'.'+t.id,q,head:head(p,no),top:steps(p),nextLabel:no===0?'修下一处':'回小镇看看',
+        next:()=>{if(no<p.items.length-1){no++;start()}else Town.show()},
+        speak:(r,retry,opening)=>tell(r===2?retry||opening:retry?'这一步我还没听懂，能再教我一次吗？':r===1?'请教教我怎么做吧！':'再换道题试一试吧！','puzzle'),
+        onHelp:()=>{q.hints=1;figure(false)},done:()=>work(t,q,t.answer,true)})
+    }
     const ask = t.pick ? `<div class="pick4">${t.pick.map(n => `<button type="button" data-p="${n}" class="${d.n === n ? 'on' : ''}" aria-pressed="${d.n === n}">${ART.icon(n)}${n}</button>`).join('')}</div>` : k.numPad(t.unit, d.n || '');
     if (q.stage === 'new') {
       body = `<div class="quote">${G().face('puzzle')}<p>“${k.nb(t.alvin.say)}”</p></div><h3>艾文说得对吗？</h3><div class="pick2"><button data-j="yes" class="${d.j === 'yes' ? 'on' : ''}">${t.pick ? '对，都能铺满' : `<span class="nb">对，就用</span> <span class="nb">${show(t, t.alvin.value)}</span>`}</button><button data-j="no" class="${d.j === 'no' ? 'on' : ''}">不对，我来${t.pick ? '选' : '算'}</button></div>
-        ${d.j ? `${d.j === 'no' ? `<h3>${t.q}</h3>${ask}` : ''}<label class="note"><span>先写下你的想法</span><textarea id="why" rows="2" maxlength="120" placeholder="我是这样想的……">${esc(d.why || '')}</textarea></label>${k.words(t)}` : ''}`; if (d.j) foot = '<button class="go" data-go>开工</button>';
+        ${d.j ? `${d.j === 'no' ? `<h3>${t.q}</h3>${ask}` : ''}<label class="note"><span>先说说或写下你的想法</span><textarea id="why" rows="2" maxlength="120" placeholder="我是这样想的……">${esc(d.why || '')}</textarea></label>${k.words(t)}` : ''}`; if (d.j) foot = '<button class="go" data-go>开工</button>';
     } else if (q.stage === 'try') {
       const l = builds(q).at(-1); body = `<div class="oops"><b>${t.did(l.value)}</b><p>${k.nb(result(t, l.value))}</p></div>${q.hints ? `<ol class="hints"><li class="now">${t.hint}</li></ol>` : '<button class="help" data-help><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5.9 1.2.9 2V16h5.4v-.2c0-.8.3-1.5.9-2A6 6 0 0 0 12 3Z"/></svg>求助，给一条提示</button>'}
         <h3>${t.pick ? t.q : '改成多少？'}</h3>${ask}<label class="note"><span>我改了什么，为什么</span><textarea id="why" rows="2" maxlength="160" placeholder="刚才……，现在……">${esc(d.why || '')}</textarea></label>${k.words(t)}`; foot = '<button class="go" data-go>重新施工</button>';
@@ -1219,7 +1304,7 @@ const Lite = (() => {
   }
   function wire(t, q, e) {
     const k = K(), d = q.draft, box = e.querySelector('#why'), go = e.querySelector('[data-go]'), nx = e.querySelector('[data-next]'), redo = () => { const c = e.querySelector('.cb'), top = c.scrollTop; card(); e.querySelector('.cb').scrollTop = top; };
-    k.wirePad(e, v => { d.n = v; k.soon(); }); if (box) { box.oninput = () => { d.why = box.value; k.soon(); }; k.wireWords(e, box); }
+    k.wirePad(e, v => { d.n = v; k.soon(); }); if (box) { box.oninput = () => { d.why = box.value; k.soon(); }; k.wireWords(e, box); TownVoice.bind(box, d); }
     e.querySelectorAll('[data-j]').forEach(b => b.onclick = () => { G().snd.tap(); d.j = b.dataset.j; if (d.j === 'yes') d.n = ''; G().save(); card(); const c = e.querySelector('.cb'); c.scrollTo({ top: c.scrollHeight, behavior: 'smooth' }); });
     e.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { G().snd.tap(); d.n = b.dataset.p; G().save(); redo(); if (q.stage === 'try' && q.hints) figure(true); });
     const h = e.querySelector('[data-help]'); if (h) h.onclick = () => { G().snd.tap(); q.hints = 1; rec(q, 'hint', { n: 1, text: t.hint }); card(); figure(false); $('.fig .tip')?.animate([{ opacity: 0 }, { opacity: 1 }], 500); tell(t.hint, 'alvin'); };
@@ -1230,19 +1315,20 @@ const Lite = (() => {
       if (v == null || v <= 0) return need(field, t.pick ? '先选一种砖' : '先填一个数'); if (t.whole && v % 1) return need(field, `${t.unit}数要填整数`);
       if (last && last.value === v) return need(field, t.pick ? '这种刚才试过了，换一种想想' : '这个数刚才试过了，换一个想想');
       if (why.length < (q.stage === 'new' ? 2 : 4)) return need(box, q.stage === 'new' ? '先写一点你的想法，再开工' : '写一写你为什么这样改');
-      if (q.stage === 'new') rec(q, 'first', { agree, value: v, why }); else rec(q, 'revise', { from: last.value, value: v, why, hints: q.hints }); work(t, q, v);
+      if (q.stage === 'new') rec(q, 'first', { agree, value: v, why, ...TownVoice.stamp(box) }); else rec(q, 'revise', { from: last.value, value: v, why, hints: q.hints, ...TownVoice.stamp(box) }); work(t, q, v);
     };
   }
 
   // ---------- 施工 ----------
-  async function work(t, q, v) {
-    const ok = same(t, v), p = BY[at], me = ++run, live = () => on && me === run; q.draft = {}; rec(q, 'build', { value: v, ok, scene: result(t, v) || p.after[no] }); q.stage = ok ? 'done' : 'try'; G().save();
+  async function work(t, q, v, animation=false) {
+    const ok = same(t, v), p = BY[at], me = ++run, live = () => on && me === run; q.draft = {}; q.stage = ok ? 'done' : 'try'; rec(q, 'build', { value: v, ok, scene: result(t, v) || p.after[no], animation });
     root.classList.add('work'); G().snd.tap(); tell('艾文施工中，看好啦！', 'alvin'); await wait(320); if (!live()) return; board(t, v, { live: true }, `<i>艾文施工中</i>${t.did(v)}`); for (let i = 0; i < 9; i++) setTimeout(() => live() && G().snd.drop(i), i * 190); await wait(2700); if (!live()) return;
     if (!ok) { G().snd.oops(); tell(result(t, v), 'puzzle'); await wait(1500); if (!live()) return; root.classList.remove('work'); card(); figure(false); return; }
     G().snd.good(); tell(t.right || `${show(t, v)}，正好！`, 'happy'); await wait(1500); if (!live()) return; root.classList.add('look'); await wait(420); if (!live()) return; scene(progress(at)); party(); if (progress(at) >= 1) G().snd.big(); tell(`${p.after[no]}！`, 'happy'); await wait(2300); if (!live()) return; tell(t.learn, 'happy'); root.classList.remove('work'); card();
   }
   function start(intro) { // 摆好当前这一题
     const t = BY[at].items[no], q = S(at).items[no], l = builds(q).at(-1); run++; root.classList.remove('work'); scene(progress(at), true); root.classList.toggle('look', q.stage === 'done'); card(); if (q.stage !== 'done') figure(false);
+    if(TownTalk.isActive(q)){if(q.stage==='done')tell(t.learn,'happy');return}
     tell(q.stage === 'new' ? t.alvin.say : q.stage === 'try' ? (q.hints ? t.hint : result(t, l.value)) : t.learn, q.stage === 'done' ? 'happy' : 'puzzle');
     if (intro && q.stage === 'new') { const me = run; root.classList.add('look', 'away'); tell(no ? t.alvin.say : `看，${BY[at].before}！我们来修吧！`, 'puzzle'); setTimeout(() => { if (!on || me !== run) return; root.classList.remove('look', 'away'); tell(t.alvin.say, 'puzzle'); }, 1900); }
   }
@@ -1260,10 +1346,11 @@ const Lite = (() => {
   // ---------- 过程：孩子和老师都看这一份 ----------
   const clock = t => new Date(t).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Shanghai' });
   function story(t, q, tea) {
+    if (TownTalk.turns(q).length) return TownTalk.history(q);
     if (!q.log.length) return '<p class="none">这里还没有记录。</p>'; const row = (c, k, b, x, e) => `<li class="${c}" data-t="${e.at}"><b>${k}</b><div>${b}${x ? `<q>${esc(x)}</q>` : ''}</div>${tea ? `<time>${clock(e.at)}</time>` : ''}</li>`;
     return `<ol class="line">${q.log.map(e => e.type === 'first' ? row('a', '最初的判断', `${e.agree ? '同意艾文，' : '没有照艾文说的，'}${t.pick ? (e.agree ? '觉得' : '选了') : '写了 '}<strong>${show(t, e.value)}</strong>`, e.why, e) : e.type === 'build' ? row(e.ok ? 'ok' : 'bad', '施工', `${t.did(e.value)}。${e.scene}${/[。！]$/.test(e.scene) ? '' : '。'}${tea ? `<span class="ltmini">${ART.draw(t.id, e.value)}</span>${!e.ok && e.value === t.alvin.value ? `<i>可能是${t.why}</i>` : ''}` : ''}`, '', e) : e.type === 'hint' ? row('h', '求助', e.text, '', e) : e.type === 'revise' ? row('r', '修改', `${show(t, e.from)} 改成 <strong>${show(t, e.value)}</strong>`, e.why, e) : '').join('')}</ol>`;
   }
-  const brief1 = (t, q) => { const f = q.log.find(e => e.type === 'first'), n = builds(q).length; if (!f) return '还没开始'; return [t.pick ? (f.agree ? '先觉得都能铺满' : `先选${f.value}`) : `先写 ${show(t, f.value)}`, n > 1 ? `改了 ${n - 1} 次` : same(t, f.value) ? '一次做对' : '', q.hints ? '看了提示' : '没有求助', q.stage === 'done' ? '' : '还没修好'].filter(Boolean).map((x, i, l) => `<span class="nb">${x}${i < l.length - 1 ? '，' : ''}</span>`).join(''); };
+  const brief1 = (t, q) => { if(TownTalk.turns(q).length)return '已讲解 '+TownTalk.turns(q).length+' / 3 轮'; const f = q.log.find(e => e.type === 'first'), n = builds(q).length; if (!f) return '还没开始'; return [t.pick ? (f.agree ? '先觉得都能铺满' : `先选${f.value}`) : `先写 ${show(t, f.value)}`, n > 1 ? `改了 ${n - 1} 次` : same(t, f.value) ? '一次做对' : '', q.hints ? '看了提示' : '没有求助', q.stage === 'done' ? '' : '还没修好'].filter(Boolean).map((x, i, l) => `<span class="nb">${x}${i < l.length - 1 ? '，' : ''}</span>`).join(''); };
   const brief = id => { const p = peek(id); return !p || !p.items.some(q => q.log.length) ? '' : BY[id].items.map((t, i) => p.items[i].log.length ? `${t.title}：${brief1(t, p.items[i])}` : `${t.title}：还没开始`).join('<br>'); };
   const review = id => `<p class="cut">${BY[id].topic}</p>` + BY[id].items.map((t, i) => { const q = (peek(id) || blank(BY[id])).items[i]; return `<h3>${i + 1} ${t.title}</h3><p class="ask">${K().nb(t.ask)}</p>${story(t, q, true)}<details><summary>参考算法</summary><p>${t.solution}</p></details>`; }).join('');
   function look(id, task, when, type) { // 教师端点回来：背景和图纸回到那一刻，不改孩子的存档
@@ -1278,19 +1365,25 @@ const Lite = (() => {
 window.Lite = Lite;
 </script>
 <script>// 给教师端读的过程记录：AlvinRecords.all()。只读，每次返回新的副本；记录有变化时 window 收到 alvin-records 事件。格式见 docs/记录格式.md
-window.AlvinRecords = (() => {
+;(() => {
   const TYPES = { first: '初想', build: '施工结果', hint: '求助', revise: '修改', reason: '理由', quiz: '小题', tool: '动手' };
-  function all() {
-    const s = window.Garden && window.Garden.state, out = []; if (!s) return out;
-    const push = (place, task, t, e, type, x = {}) => out.push(Object.freeze({ place: place[0], placeName: place[1], task: task[0], taskName: task[1], question: t.ask, at: e.at, time: new Date(e.at).toISOString(), type, typeName: TYPES[type], value: null, unit: '', answer: null, ok: null, words: '', note: '', ...x }));
+  function collect(s, window) {
+    const { Workshop, Lite } = window;
+    const out = []; if (!s) return out;
+    const push = (place, task, t, e, type, x = {}) => out.push(Object.freeze({ place: place[0], placeName: place[1], task: task[0], taskName: task[1], question: t.ask, at: e.at, time: new Date(e.at).toISOString(), type, typeName: TYPES[type], value: null, unit: '', answer: null, ok: null, words: '', note: '', ...x, ...(x.words && ['voice', 'edited'].includes(e.dictation) ? { dictation: e.dictation } : {}) }));
     const walk = (place, task, t, log, k) => { for (const e of log) { if (e.preset) continue; const n = { unit: t.unit, answer: t.answer };
+      if (['talk','expert','retry'].includes(e.type)) push(place, task, {ask:e.question}, e, e.type, {
+        typeName:e.type==='talk'?'第 '+e.round+' 轮讲解':e.type==='retry'?'继续追问':'求助专家', words:e.why, note:e.text||'', round:e.round, source:e.source,
+        ...(e.judge?{judge:e.judge,reason:e.reason}:{} ),...(e.explain?{explain:e.explain}:{}),
+        ...(e.support?{support:true}:{}),...(e.previousPrompt?{previousPrompt:e.previousPrompt}:{})
+      });
       if (e.type === 'first') push(place, task, t, e, 'first', { ...n, value: e.value, ok: e.value === t.answer, words: e.why, note: e.agree ? '同意艾文的算法' : '没有照艾文说的' });
-      if (e.type === 'build') push(place, task, t, e, 'build', { ...n, value: e.value, ok: e.ok, note: e.scene });
+      if (e.type === 'build' && !e.animation) push(place, task, t, e, 'build', { ...n, value: e.value, ok: e.value === t.answer, note: e.scene });
       if (e.type === 'hint') push(place, task, t, e, 'hint', { value: e.n, note: e.text });
       if (e.type === 'revise') { push(place, task, t, e, 'revise', { ...n, value: e.value, ok: e.value === t.answer, note: `${e.from}${t.unit ? ' ' + t.unit : ''} 改成 ${e.value}${t.unit ? ' ' + t.unit : ''}` }); push(place, task, t, e, 'reason', { words: e.why, note: '为什么这样改' }); }
       if (e.type === 'teach') push(place, task, t, e, 'reason', { words: e.why, note: '讲给艾文听' });
       if (e.type === 'tool') push(place, task, t, e, 'tool', { note: e.cut ? `画线分成${e.cut.names.join('和')}` : e.what });
-      if (e.type === 'transfer') push(place, task, { ask: k.ask }, e, 'quiz', { unit: k.unit, answer: k.answer, value: e.value, ok: e.ok, words: e.why || '', note: `第 ${e.nth} 次` });
+      if (e.type === 'transfer') push(place, task, { ask: k.ask }, e, 'quiz', { unit: k.unit, answer: k.answer, value: e.value, ok: e.value === k.answer, words: e.why || '', note: `第 ${e.nth} 次` });
       if (e.type === 'join') push(place, task, t, e, 'build', { ok: true, note: `拼成${t.made}，转了 ${e.turns} 次，试了 ${e.tries + 1} 次` });
       if (e.type === 'say') push(place, task, { ask: t.say }, e, 'reason', { words: e.why, note: '讲给艾文听' }); } };
     const T = window.GARDEN_TASKS; for (const t of T.tasks) walk(['garden', T.title], [t.id, t.title], { ask: t.ask, unit: t.steps[0].unit, answer: t.steps[0].answer }, s.spots[t.id].log, t.transfer);
@@ -1300,7 +1393,9 @@ window.AlvinRecords = (() => {
   }
   let last = null; const count = () => { const s = window.Garden.state; let n = 0; for (const k in s.spots) n += s.spots[k].log.length; if (s.puzzle) for (const q of s.puzzle.items) n += q.log.length; for (const k in s.lite || {}) for (const q of s.lite[k].items) n += q.log.length; return n; };
   function check() { const n = count(); if (last === null) { last = n; return; } if (n === last) return; const reset = n < last; last = n; dispatchEvent(new CustomEvent('alvin-records', { detail: Object.freeze({ total: all().length, reset }) })); }
-  return Object.freeze({ version: 1, types: Object.freeze({ ...TYPES }), all, check });
+  if (typeof module !== 'undefined' && module.exports) { module.exports = collect; return; }
+  const all = () => collect(window.Garden && window.Garden.state, window);
+  window.AlvinRecords = Object.freeze({ version: 1, types: Object.freeze({ ...TYPES }), all, check });
 })();
 </script>
 <script>// 小镇和教师端之间的桥：把过程记录抄一份给同一台电脑上的教师端看，也能从教师端点回当时。孩子的存档只读不改。
@@ -1316,7 +1411,9 @@ window.TownLink = (() => {
     return out;
   }
   function publish() { try { const records = AlvinRecords.all(); if (!records.length) ['alvin-town-reviews', 'alvin-town-minds', 'alvin-town-report'].forEach(k => localStorage.removeItem(k)); localStorage.setItem(BOARD, JSON.stringify({ v: 1, from: location.href.split('#')[0], at: Date.now(), tasks: tasks(), records })); } catch { /* 存不下时，小镇里的老师查看照样能用 */ } }
-  addEventListener('alvin-records', publish); addEventListener('load', publish);
+  if (!document.querySelector('meta[name="elvin-player"]')) {
+    addEventListener('alvin-records', publish); addEventListener('load', publish);
+  }
   addEventListener('hashchange', () => { if (location.hash.startsWith('#look=')) location.reload(); });
   const back = () => { const at = look ? `=${look.place}.${look.task}` : ''; if (served) location.href = '/#town' + at; else history.back(); };
   return { served, look, publish, back };
@@ -1357,8 +1454,528 @@ window.Cover = (() => {
   return { want, show, get on() { return !!el; } };
 })();
 </script>
+<script>// The Windows path receives at most 30 seconds of microphone audio in memory.
+// Only the transcript, after the child's send action, goes into the lesson.
+async function captureSpeech(j,status,result,fail,active,{takeMic,parkMic,finishVoice,loop=false,retry}){
+ let stream,ctx,rec,interval,stopTimer
+ const parts=[],abort=new AbortController()
+ const release=(keep=false)=>{
+  clearInterval(interval);clearTimeout(stopTimer)
+  if(rec?.state==='recording')rec.stop()
+  if(stream){
+   if(keep)parkMic(stream)
+   else stream.getTracks().forEach(t=>t.stop())
+   stream=null
+  }
+  if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{})
+ }
+ j.cancel=()=>{abort.abort();release()}
+ j.stop=()=>{if(!rec)return fail('已取消打开麦克风。');release(true)}
+ try{
+  stream=await takeMic()
+  if(!active()||j.finishing){release();return}
+  rec=new MediaRecorder(stream)
+  rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
+  rec.onerror=()=>fail('麦克风中断了，请再试一次。')
+  rec.onstop=async()=>{
+   if(!active())return
+   release()
+   try{
+    const decoder=new OfflineAudioContext(1,1,16000)
+    const decoded=await decoder.decodeAudioData(await new Blob(parts,{type:rec.mimeType}).arrayBuffer())
+    const samples=decoded.getChannelData(0).subarray(0,30*16000)
+    if(!samples.some(x=>Math.abs(x)>.005))return fail('没听清，请检查麦克风后再试。')
+    const pcm=Int16Array.from(samples,x=>Math.max(-1,Math.min(1,x))*32767)
+    if(!active())return
+    const res=await fetch('/api/voice/listen',{method:'POST',signal:abort.signal,headers:{'Content-Type':'application/octet-stream','X-Alvin':'1'},body:pcm})
+    if(!res.ok)throw Error()
+    result((await res.json()).text)
+   }catch{fail(retry)}
+  }
+  rec.start()
+  status(loop?'正在听，停顿后会自动发送。':'正在听，讲完点「说完了」')
+  stopTimer=setTimeout(()=>{if(active())finishVoice()},30000)
+  if(loop){
+   ctx=new AudioContext()
+   await ctx.resume()
+   if(!active()||j.finishing)return
+   const analyser=ctx.createAnalyser()
+   analyser.fftSize=1024
+   ctx.createMediaStreamSource(stream).connect(analyser)
+   const frame=new Float32Array(analyser.fftSize)
+   const start=Date.now()
+   let last=0
+   interval=setInterval(()=>{
+    if(!active())return
+    analyser.getFloatTimeDomainData(frame)
+    if(frame.reduce((n,x)=>n+x*x,0)/frame.length>.00024)last=Date.now()
+    if(last&&Date.now()-last>1900)finishVoice()
+    if(!last&&Date.now()-start>8500)fail('没听清，连续对话已暂停。')
+   },100)
+  }
+ }catch(e){release();fail(e.name==='NotAllowedError'?'请允许使用麦克风，再试一次。':'请检查麦克风是否可用。')}
+}
+</script>
+<script>// Dictation is an editable draft. Only a confirmed answer carries an input label.
+window.TownVoice=(()=>{
+ const enabled=!!document.querySelector('meta[name="alvin-voice"]')
+ const models=new WeakMap(),owners=new WeakMap()
+ let active=null,parked=null,idleTimer
+ function numberIn(text){
+  // Offer a number only after an explicit result, or when the child said a single quantity.
+  const matches=[...text.replace(/\s/g,'').matchAll(/(?:^|等于|答案是|结果是|一共是|所以是|应该是|面积是|需要|就是|一共)([零〇一二两三四五六七八九十百千万点\d.]+)(?=平方|公顷|厘米|米|块|棵|株|个|[，。！？,]|$)/g)]
+  const word=matches.at(-1)?.[1]?.replace(/。$/,'')
+  if(!word)return ''
+  if(/^\d{1,6}(?:\.\d+)?$/.test(word))return word.length<=6?word:''
+  const [integer,fraction,...extra]=word.split('点')
+  if(!integer||extra.length)return ''
+  const digit=c=>'零一二三四五六七八九'.indexOf(c.replace('两','二').replace('〇','零'))
+  let n=0,v=0,last=Infinity
+  for(const c of integer){
+   const k=digit(c),scale=({十:10,百:100,千:1000,万:10000})[c]
+   if(k>=0){if(v)return '';v=k;continue}
+   if(!scale||scale>=last||(!v&&!(scale===10&&!n)))return ''
+   n+=(v||1)*scale;v=0;last=scale
+  }
+  if(fraction!==undefined&&(!fraction||[...fraction].some(c=>digit(c)<0)))return ''
+  const value=String(n+v)+(fraction?'.'+[...fraction].map(digit).join(''):'')
+  return value.length<=6?value:''
+ }
+ function closeIdle(){
+  clearTimeout(idleTimer);parked?.getTracks().forEach(t=>t.stop());parked=null
+ }
+ function parkMic(stream){
+  closeIdle()
+  stream.getTracks().forEach(t=>t.enabled=false)
+  parked=stream;idleTimer=setTimeout(closeIdle,45000)
+ }
+ function takeMic(){
+  if(parked?.getAudioTracks().some(t=>t.readyState==='live')){
+   const ready=parked
+   clearTimeout(idleTimer);parked=null;ready.getAudioTracks().forEach(t=>t.enabled=true)
+   return ready
+  }
+  closeIdle()
+  return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}})
+ }
+ function end(message='',release=true){
+  const j=active
+  active=null
+  if(j){
+   clearTimeout(j.timeout);j.watch.disconnect();j.cancel?.()
+   j.paint(message)
+   for(const b of j.locked)b.disabled=false
+  }
+  if(release)closeIdle()
+ }
+ function finishVoice(){
+  if(!active||active.finishing)return
+  active.finishing=true;active.paint('正在听写…');active.stop?.()
+ }
+ function stamp(box){
+  const original=models.get(owners.get(box))
+  if(!original||!box.value.trim())return {}
+  return {dictation:original===box.value.trim()?'voice':'edited'}
+ }
+ function bind(box,owner=box){
+  if(!enabled||!box||owners.has(box))return
+  owners.set(box,owner)
+  const scope=box.closest('form,.paper,#card,.side')||box.parentElement
+  const row=document.createElement('div')
+  row.className='dictate'
+  row.innerHTML='<button type="button" class="micStart"><svg width="17" height="19" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="1" width="6" height="13" rx="3"/><path d="M3 10a7 7 0 0 0 14 0M10 17v4M6 21h8"/></svg><b></b></button><button type="button" class="micCancel" hidden>取消</button><small role="status"></small><button class="micNumber" type="button" hidden></button>'
+  const label=box.closest('label')||box
+  label.after(row)
+  const start=row.querySelector('.micStart'),cancel=row.querySelector('.micCancel'),info=row.querySelector('small'),use=row.querySelector('.micNumber')
+  const fix=document.createElement('button')
+  fix.type='button';fix.className='micFix';fix.hidden=true;row.append(fix)
+  function paint(message){
+   const j=active?.box===box?active:null
+   row.classList.toggle('listening',!!j)
+   start.querySelector('b').textContent=j?'说完了':box.tagName==='INPUT'?'语音回答':'语音讲解'
+   start.disabled=!!j&&(!j.started||j.finishing)
+   cancel.hidden=!j;info.textContent=message
+  }
+  paint('点一下就能说')
+  box.addEventListener('input',()=>{
+   if(!box.value.trim())models.delete(owner)
+   use.hidden=fix.hidden=true
+  })
+  cancel.onclick=()=>end('已取消')
+  start.onclick=()=>{
+   if(active?.box===box)return finishVoice()
+   if(active)end('已取消')
+   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder||!window.OfflineAudioContext)return paint('请用本机的 Edge 或 Chrome 打开')
+   if(box.value.length>=box.maxLength)return paint('字数已满，先改一改吧')
+   window.speechSynthesis?.cancel()
+   use.hidden=fix.hidden=true
+   const j={box,paint,locked:[...scope.querySelectorAll('[data-go]:enabled,button[type=submit]:enabled,.cpOK:enabled')]}
+   active=j
+   for(const b of j.locked)b.disabled=true
+   const dialog=box.closest('dialog')
+   const current=()=>active===j&&box.isConnected&&(!dialog||dialog.open)
+   j.watch=new MutationObserver(()=>{if(active===j&&!current())end()})
+   j.watch.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']})
+   paint('正在打开麦克风…')
+   j.timeout=setTimeout(()=>{if(active===j)end('听写超时，请再试一次')},55000)
+   const fail=msg=>{if(active===j)end(msg)}
+   const result=raw=>{
+    if(!current())return
+    const phrase=String(raw||'').trim()
+    if(!phrase||/sk-[a-z0-9_-]{12,}/i.test(phrase))return fail('没听清，请再说一次数学想法')
+    const before=box.value,full=before+(before&&!/[，。 、]$/.test(before)?'，':'')+phrase
+    box.value=full.slice(0,box.maxLength)
+    models.set(owner,box.value.trim());box.dispatchEvent(new Event('input',{bubbles:true}));box.scrollTop=box.scrollHeight
+    end(full.length>box.maxLength?'听写超过字数，末尾已截短，请检查':'听写好了，检查后再提交',false)
+    // Homophones are suggestions only. Never silently rewrite a child's explanation.
+    const pair=[['鞋边','斜边'],['斜编','斜边'],['平行四边行','平行四边形'],['提形','梯形'],['密扑','密铺']].find(([word])=>phrase.includes(word))
+    if(pair&&box.value===full){
+     fix.hidden=false;fix.textContent='把“'+pair[0]+'”改为“'+pair[1]+'”'
+     fix.onclick=()=>{
+      const showNumber=!use.hidden
+      box.value=before+full.slice(before.length).replaceAll(pair[0],pair[1])
+      box.dispatchEvent(new Event('input',{bubbles:true}))
+      use.hidden=!showNumber
+      paint('已修改，检查后再提交')
+     }
+    }
+    const field=scope.querySelector('#n'),value=numberIn(phrase)
+    if(field&&value&&value!==field.value&&full.length<=box.maxLength){
+     use.hidden=false;use.textContent='填入 '+value
+     use.onclick=()=>{field.value=value;field.dispatchEvent(new Event('input',{bubbles:true}));use.hidden=true;paint('请核对数字和单位')}
+    }
+   }
+   captureSpeech(j,()=>{j.started=true;paint('正在听，最多 30 秒')},result,fail,current,
+    {takeMic,parkMic,finishVoice,retry:'本机听写暂时不可用，可以重试或打字'})
+  }
+ }
+ window.addEventListener('pagehide',()=>end())
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)end('听写已停止')})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')end('已取消')},true)
+ document.addEventListener('click',e=>{
+  if(e.target.closest?.('[data-x],[data-help],[data-j],[data-a],#cpTasks,#cpAccount,#cpClose,.ear,.tpin,[data-go],.cpOK'))end()
+ },true)
+ return {bind,stamp,numberIn}
+})()
+</script>
+<script>// Only the locally served student page carries this marker. Standalone HTML stays offline.
+window.CampusPlayer=(()=>{
+ const meta=document.querySelector('meta[name="elvin-player"]')
+ if(!meta)return null
+ const student=meta.content,demo=!!window.GARDEN_DEMO
+ let lessons={},connected=false,checking=false
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+ const store='elvin-pending-'+student+(demo?'-demo':'')
+ let run='',revision=0,queued='',sent='',sending=null,timer,blocked='',status='已同步',extra=[],dialog,ready=false
+ async function post(op,data={},leaving=false){
+  const body=JSON.stringify({op,student,demo,...data})
+  const res=await fetch('/api/player',{method:'POST',headers:{'Content-Type':'application/json','X-Alvin':'1'},
+   body,keepalive:leaving&&body.length<15000,signal:AbortSignal.timeout(['coach','respond'].includes(op)?18000:11000)})
+  const p=await res.json()
+  if(!res.ok){
+   if([401,409].includes(res.status)){blocked=p.error;show('请刷新')}
+   throw Error(p.error)
+  }
+  return p
+ }
+ const pending=()=>extra.filter(x=>!x.answer?.length).length
+ function show(value){
+  status=value
+  const label=document.getElementById('cpStatus'),count=document.getElementById('cpCount')
+  if(label)label.textContent=status
+  if(count){count.textContent=pending()?String(pending()):'';count.hidden=!pending()}
+ }
+ function buttons(){
+  return '<button type="button" id="cpTasks" onclick="CampusPlayer.tasks()">额外任务<span id="cpCount" '+(pending()?'':'hidden')+'>'+(pending()||'')+'</span></button>'+
+   '<button type="button" id="cpAccount" onclick="CampusPlayer.account()">'+esc(meta.dataset.name)+'<small id="cpStatus">'+esc(status)+'</small></button>'
+ }
+ function persist(){
+  try{if(queued)localStorage.setItem(store,JSON.stringify({run,revision,queued}));else localStorage.removeItem(store)}catch{}
+ }
+ async function flush(leaving=false){
+  if(checking)return
+  if(sending)return sending
+  if(!queued||blocked)return
+  const body=queued;show('同步中')
+  sending=post('sync',{state:JSON.parse(body),run,revision},leaving).then(r=>{
+   run=r.run;revision=r.revision;sent=body
+   if(queued===body)queued=''
+   persist();show(queued?'同步中':'已同步')
+  }).catch(e=>{show(blocked?'请刷新':'待重试')}).finally(()=>{
+   sending=null
+   if(queued&&!blocked){clearTimeout(timer);timer=setTimeout(()=>flush(),body===queued?3000:60)}
+  })
+  return sending
+ }
+ function save(s){
+  if(!ready||blocked)return
+  // Keep unsubmitted typing off the server. Preserve the expected draft shape for the game.
+  const body=JSON.stringify(s,(k,v)=>k==='draft'?(typeof v==='string'?'':{}):v)
+  if(body===queued||(!queued&&body===sent))return
+  queued=body;persist();show('同步中');clearTimeout(timer);timer=setTimeout(()=>flush(),110)
+ }
+ function modal(title,html){
+  if(!dialog){
+   dialog=document.createElement('dialog');dialog.className='cpWindow';document.body.appendChild(dialog)
+   dialog.addEventListener('keydown',e=>e.stopPropagation())
+  }
+  dialog.innerHTML='<header><h2>'+esc(title)+'</h2><button type="button" aria-label="关闭" id="cpClose">×</button></header>'+html+'<p id="cpError" role="alert"></p>'
+  dialog.querySelector('#cpClose').onclick=()=>dialog.close()
+  if(!dialog.open)dialog.showModal()
+ }
+ const error=e=>dialog.querySelector('#cpError').textContent=e.message||'请检查网络后重试。'
+ async function refresh(){
+  if(blocked||!ready)return
+  try{
+   const r=await post('inbox'),old=extra[0]?.key
+   extra=r.extra;connected=r.connected;show(status)
+   document.querySelectorAll('.ttHelper small').forEach(el=>el.textContent=connected?'专家提示不占轮次':'未连接模型 · 可用本机提示')
+   if(old!==extra[0]?.key&&extra.length)window.Garden?.toast('老师发来了一份额外任务')
+  }catch{}
+ }
+ async function tasks(){
+  await refresh()
+  modal('老师的额外任务',extra.length?extra.map((x,i)=>'<button class="cpItem" data-extra="'+i+'"><span><b>'+esc(x.title)+'</b><small>'+esc(new Date(x.created).toLocaleDateString())+'</small></span><em>'+(x.answer?.length?'已提交 ›':'去完成 ›')+'</em></button>').join(''):'<p>老师还没有发布新任务，先去修小镇吧。</p>')
+  const shown=extra
+  dialog.querySelectorAll('[data-extra]').forEach(b=>b.onclick=()=>answer(shown[Number(b.dataset.extra)]))
+ }
+ function answer(x){
+  const prev=x.answer?.at(-1)
+  modal(x.title,'<p class="cpQuestion">'+esc(x.question)+'</p><form><label>我的答案<input name="result" maxlength="220" required value="'+esc(prev?.result)+'"></label>'+
+   '<label>我为什么这样想<textarea required name="why" maxlength="800" rows="4" placeholder="你用了哪些条件？请把做法讲给艾文。">'+esc(prev?.why)+'</textarea></label>'+
+   '<button class="cpOK">'+(prev?'提交新想法':'交给老师')+'</button></form>')
+  for(const box of dialog.querySelectorAll('input,textarea'))TownVoice.bind(box)
+  dialog.querySelector('form').onsubmit=async e=>{
+   e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true
+   try{
+    extra=(await post('answer',{key:x.key,result:f.elements.result.value,why:f.elements.why.value,
+     resultVoice:TownVoice.stamp(f.elements.result).dictation,whyVoice:TownVoice.stamp(f.elements.why).dictation})).extra
+    show(status);dialog.close();window.Garden.toast('已提交，老师可以看到你的想法了')
+   }catch(err){error(err);b.disabled=false}
+  }
+ }
+ async function leave(op){
+  try{
+   if(sending)await sending
+   if(queued)await flush()
+   if(queued&&!blocked)throw Error('正在等待同步，请稍后重试。')
+   await post(op,{run,revision})
+   location.reload()
+  }catch(e){error(e)}
+ }
+ function account(){
+  modal(meta.dataset.name+' · '+student,'<p>游戏进度 '+esc(status)+'。老师可以看到你提交的答案、思路和改答过程。</p>'+
+   (blocked?'<p>'+esc(blocked)+'</p><button class="cpOK" onclick="location.reload()">重新读取</button>':'')+
+   '<button class="cpItem" id="cpTeacher">打开教师端 ↗</button><button class="cpItem" id="cpExit">退出学生账号</button>')
+  dialog.querySelector('#cpExit').onclick=()=>leave('logout')
+  dialog.querySelector('#cpTeacher').onclick=()=>window.open('/','_blank','noopener')
+ }
+ function restart(){
+  modal('开始新一轮？','<p>这轮的修建过程和评价会保留在教师端，新一轮从头开始。已交的额外任务不会丢失。</p><button class="cpOK" id="cpRestart">保留这轮记录，重新开始</button>')
+  dialog.querySelector('#cpRestart').onclick=()=>leave('restart')
+ }
+ async function load(){
+  try{
+   const packet=await post('load')
+   run=packet.run;revision=packet.revision;extra=packet.extra;lessons=packet.lessons;connected=packet.connected
+   let state=packet.state
+   if(state)sent=JSON.stringify(state)
+   try{
+    const prev=JSON.parse(localStorage.getItem(store))
+    if(prev&&prev.run===run&&prev.revision===revision){queued=prev.queued;state=JSON.parse(queued);timer=setTimeout(()=>flush(),400)}
+    else if(prev)localStorage.removeItem(store)
+   }catch{}
+   ready=true
+   window.addEventListener('pagehide',()=>flush(true))
+   window.addEventListener('online',()=>flush())
+   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)flush(true);else refresh()})
+   setInterval(()=>{if(!document.hidden)refresh()},3000)
+   return state
+  }catch(e){
+   document.querySelector('#boot').innerHTML='<div><p>读取进度失败，请重新登录。</p><button onclick="location.reload()">重新读取</button></div>'
+   throw e
+  }
+ }
+ async function coach(params){
+  if(sending)await sending
+  if(queued)await flush()
+  if(queued||blocked)throw Error('请等待同步后重试')
+  return post('coach',{...params,run,revision})
+ }
+ async function respond(params){
+  if(checking)throw Error('正在核对回答')
+  Garden.save()
+  if(sending)await sending
+  if(queued)await flush()
+  if(queued||blocked||!run)throw Error('请等待进度同步后重试')
+  checking=true
+  try{
+   const result=await post('respond',{...params,run,revision})
+   revision=result.revision;sent=''
+   return result
+  }finally{checking=false}
+ }
+ return {load,save,tasks,buttons,account,restart,coach,respond,get lessons(){return lessons},get connected(){return connected}}
+})()
+</script>
+<script>// A single conversation panel for the garden, workshop, and satellite locations.
+window.TownTalk=(()=>{
+ const player=window.CampusPlayer
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+ const titles=['讲讲做法','说说为什么','换题试试']
+ const turns=q=>q.log.filter(x=>x.type==='talk')
+ const requests=q=>q.log.filter(x=>x.type==='expert')
+ const isActive=q=>!!player?.lessons&&(!['done','test','merge'].includes(q.stage)||turns(q).length>0)
+ function history(q){
+  let previous=''
+  return q.log.filter(x=>['talk','expert','retry'].includes(x.type)).map(e=>{
+   const opening=e.question===previous?'':'<p><b>艾文 · 第 '+e.round+' 轮</b>　'+esc(e.question)+'</p>'
+   previous=e.question
+   if(e.type==='expert')return opening+'<p class="ttGiven"><b>'+(e.source==='ai'?'AI 专家':'本机提示')+'</b>　'+esc(e.text)+'</p>'
+   const reply=e.support?'<p class="ttGiven"><b>数学专家补讲</b>　'+esc(e.text)+'</p>':e.type==='retry'?'<p><b>艾文</b>　'+esc(e.text)+'</p>':''
+   return opening+'<p class="ttMine"><b>我</b>　'+esc(e.why)+'</p>'+reply
+  }).join('')
+ }
+ const draft=new WeakMap()
+ function mount({e,key,q,head,top='',close,done,next,nextLabel='返回',speak,onHelp,prepare}){
+  const l=player.lessons[key],answers=turns(q),round=answers.length+1,hints=requests(q).filter(x=>x.round===round)
+  const complete=round===4
+  const last=round===1?q.log.filter(x=>x.type==='retry'&&x.round===round).at(-1):null
+  const expert=answers.at(-1)?.support&&q.expertPage===round-1?answers.at(-1):null
+  const active=expert?expert.round:round
+  const progress=titles.map((title,i)=>`<span class="${i+1===active?'now':i+1<active?'ok':''}">${i+1<active?(answers[i]?.support?'✦':'✓'):i+1} ${title}</span>`).join('')
+  e.innerHTML=head+`<div class="cb ttBody"><div class="ttProgress">${progress}</div>${top}<div class="ttPanel"></div></div><div class="cf"><button type="button" class="go" data-go disabled></button></div>`
+  if(close)e.querySelector('[data-x]').onclick=close
+  const panel=e.querySelector('.ttPanel'),btn=e.querySelector('[data-go]'),alive=()=>panel.isConnected
+  const restore=()=>mount({e,key,q,head,top,close,done,next,nextLabel,speak,onHelp,prepare})
+  if(prepare&&active>=3){
+   e.querySelectorAll('#plan,#cut,.ttBody > .ttPast').forEach(el=>el.style.display='none')
+  }else if(prepare)prepare(active)
+  if(expert){
+   panel.innerHTML=`<div class="ttExpert" role="status"><div class="ttTop"><strong>数学专家来帮忙</strong><button type="button" class="ttPlay">听讲解</button></div>
+    <small>第 ${expert.round} 轮 · ${expert.round===2?'一起弄懂这个道理':'一起看看这道新题'}</small>
+    <p>${esc(expert.text)}</p></div>
+    <details class="ttPast"><summary>回看问题和我的回答</summary><p>${esc(expert.question)}</p><p class="ttMine">${esc(expert.why)}</p></details>`
+   panel.querySelector('.ttPlay').onclick=()=>Garden.kit.speak(expert.text.replaceAll('＝','='))
+   if(speak)speak(2,null,'我们一起听听数学专家怎么讲吧！')
+   btn.disabled=false
+   btn.textContent=complete?'和艾文一起建造':'继续第三轮'
+   btn.onclick=()=>{
+    btn.disabled=true
+    delete q.expertPage
+    if(complete)return done()
+    Garden.save();restore()
+   }
+   return
+  }
+  if(complete){
+   const quiz=answers[1].explain?.correction?l.correction:l.quiz
+   panel.innerHTML=`<div class="ttSuccess"><b>三轮讲解完成 · 修好啦！</b><p>我来复述一下，咱们一起核对吧。</p><p>${esc(l.solution)}</p><p>换一道题　${esc(quiz.method)}</p></div><details class="ttPast"><summary>回顾我教艾文的三轮对话</summary>${history(q)}</details>`
+   btn.disabled=false;btn.textContent=nextLabel;btn.onclick=next
+   return
+  }
+  const prompt=round===1?{text:l.first,source:'bank'}:round===2?{text:l.probe,source:'bank'}:hints.length?{text:hints[0].question,source:q.talkPrompt?.source||'local'}:
+   q.talkPrompt?.round===round?q.talkPrompt:null
+  if(!prompt){
+   panel.innerHTML='<div class="ttQuestion" role="status">艾文正在想你刚才的讲法…</div>'
+   btn.textContent='等艾文想一想…'
+   player.coach({mode:'ask',key,round}).then(res=>{
+    if(!alive()||turns(q).length!==round-1)return
+    q.talkPrompt={...res,round};Garden.save();restore()
+   }).catch(()=>{if(alive()){panel.textContent='上轮回答已保留。请检查本机连接后重试。';btn.textContent='重新请艾文提问';btn.disabled=false;btn.onclick=restore}})
+   return
+  }
+  const current=hints.map((h,i)=>`<div class="ttGiven"><b>${h.source==='ai'?'AI 专家':'本机提示'} · ${i+1}</b><p>${esc(h.text)}</p></div>`).join('')
+  const past=round>1||last?`<details class="ttPast"><summary>回看前面的讲解</summary>${history({log:q.log.filter(a=>a.round<round||a.type==='retry')})}</details>`:''
+  const before=q.log.filter(x=>x.type==='first'||x.type==='revise').at(-1)
+  panel.innerHTML=`<div class="ttQuestion"><div class="ttTop"><strong>艾文 · 第 ${round} 轮</strong><small>${prompt.source==='ai'?'DeepSeek 追问':round===1?'今天的委托':round===2?'我想弄明白':'本机追问'}</small><button type="button" class="ttPlay">听题</button></div><p>${esc(last?.text||prompt.text)}</p></div>
+  ${before&&round===1&&!last?`<small>上次试答了 ${esc(before.value)}。这次可以重新讲一遍。</small>`:''}
+  ${past}${current}
+  ${last?`<div class="ttRetry" role="status"><small>这一轮再想想 · ${last.judge==='ai'?'AI 追问':'本机追问'}</small><p>刚才我说　${esc(last.why)}</p><button type="button" data-edit>修改刚才的回答</button></div>`:''}
+  <label class="note"><span>${['我的讲解','我来讲讲为什么','我的新办法'][round-1]}</span><textarea id="why" maxlength="400" rows="3" placeholder="可以用语音，也可以写下答案和理由。"></textarea></label>
+  <div class="ttHelper"><button type="button" data-expert>${hints.length>=3?'本轮已获 3 条提示':hints.length?'再问 AI 专家':'求助 AI'}</button><small>${player.connected?'专家提示不占轮次':'未连接模型 · 可用本机提示'}</small></div>
+  <div class="ttAsk" hidden><label>想请专家帮你看看哪一步？<input maxlength="120" placeholder="可以不填，直接获取提示"></label><button type="button" data-hint>给我提示</button></div>
+  <small class="ttNotice" role="status"></small>`
+  const box=panel.querySelector('#why'),more=panel.querySelector('[data-expert]'),ask=panel.querySelector('.ttAsk'),field=ask.querySelector('input'),hint=ask.querySelector('button'),notice=panel.querySelector('.ttNotice')
+  const memo=draft.get(q)||{text:''};draft.set(q,memo)
+  box.value=memo.text;box.oninput=()=>{memo.text=box.value}
+  panel.querySelector('.ttPlay').onclick=()=>Garden.kit.speak(last?.text||prompt.text)
+  if(last){
+   panel.querySelector('[data-edit]').onclick=()=>{if(!box.value){box.value=last.why;box.dispatchEvent(new Event('input'))}box.focus()}
+   requestAnimationFrame(()=>{if(alive())panel.querySelector('.ttQuestion').scrollIntoView({block:'nearest'})})
+  }
+  btn.disabled=false;btn.textContent=last?'再讲给艾文听':'讲给艾文听'
+  TownVoice.bind(box,memo)
+  // Keep speaking and asking for help within reach even when the diagram scrolls.
+  const micRow=panel.querySelector('.dictate'),controls=document.createElement('div')
+  controls.className='ttControls'
+  if(micRow){
+   controls.append(micRow)
+   box.addEventListener('input',()=>{if(box.value&&document.activeElement!==box)box.scrollIntoView({block:'nearest'})})
+  }
+  controls.append(panel.querySelector('.ttHelper'))
+  btn.before(controls)
+  if(speak)speak(round,last?.text,prompt.text)
+  more.disabled=hints.length>=3
+  more.onclick=()=>{if(btn.disabled)return;ask.hidden=!ask.hidden;if(!ask.hidden)ask.scrollIntoView({block:'nearest'})}
+  const invalid=s=>/sk-[a-z0-9_-]{12,}/i.test(s)
+  hint.onclick=async()=>{
+   if(btn.disabled||hint.disabled)return
+   const asked=field.value.trim()||'请给我一个思路'
+   if(invalid(asked)){notice.textContent='请只填写数学问题。';return}
+   hint.disabled=btn.disabled=more.disabled=true
+   const mic=controls.querySelector('.micStart');if(mic)mic.disabled=true
+   notice.textContent='正在请专家帮忙…'
+   try{
+    const res=await player.coach({mode:'help',key,round,question:prompt.text,asked})
+    if(!alive())return
+    q.log.push({type:'expert',at:Date.now(),round,question:prompt.text,why:asked,text:res.text,source:res.source})
+    if(onHelp)onHelp()
+    Garden.save();restore()
+    const tips=e.querySelectorAll('.ttPanel > .ttGiven')
+    tips[tips.length-1]?.scrollIntoView({block:'nearest'})
+   }catch{
+    hint.disabled=btn.disabled=more.disabled=false;if(mic)mic.disabled=false
+    notice.textContent='暂时没收到提示，请稍后再试。'
+   }
+  }
+  btn.onclick=async()=>{
+   const why=box.value.trim()
+   if(!why||invalid(why)){notice.textContent='请先说说你的想法。';box.focus();return}
+   const prev=btn.textContent,locked=[...e.querySelectorAll('button:enabled,textarea:enabled,input:enabled')]
+   locked.forEach(b=>b.disabled=true);btn.textContent='艾文正在听你的讲解…'
+   let res
+   try{res=await player.respond({key,round,question:prompt.text,why,...TownVoice.stamp(box)})}
+   catch(err){
+    locked.forEach(b=>b.disabled=false);btn.textContent=prev
+    notice.textContent='这次没有完成核对，回答已留在输入框。请检查连接或刷新进度。'
+    notice.scrollIntoView({block:'nearest'});return
+   }
+   q.log.push(res.entry);draft.delete(q)
+   if(res.entry.type==='talk'){
+    delete q.talkPrompt
+    if(res.entry.support){
+     q.expertPage=round
+     Garden.save()
+     if(alive())restore()
+     return
+    }
+    Garden.snd.good()
+    if(res.complete){
+     if(alive())return done()
+     location.reload();return
+    }
+   }
+   Garden.save()
+   if(alive())restore()
+  }
+ }
+ return {mount,isActive,turns,history}
+})()
+</script>
 <script>// 测量花园：听想法 → 写初想 → 施工 → 求助与修改 → 合成并摆进花园 → 小题
-(() => {
+(async () => {
   const T = window.GARDEN_TASKS, TASKS = T.tasks, BY = Object.fromEntries(TASKS.map(t => [t.id, t])), DEMO = window.GARDEN_DEMO, KEY = DEMO ? 'alvin-garden-demo' : 'alvin-garden-v2', OLD = DEMO ? [] : ['alvin-garden-v1'];
   const NO = '①②③④⑤⑥⑦', $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const nb = s => esc(s).replace(/[\d.]+ (平方米|平方分米|分米|米|块|株|枚)[，。！？；：、]*/g, m => `<span class="nb">${m}</span>`); // 数和单位不拆行
@@ -1370,8 +1987,13 @@ window.Cover = (() => {
   // ---------- 记录：只追加，不改写 ----------
   const blank = () => ({ v: 2, place: 'town', met: false, open: null, sound: true, ruler: { on: false, uses: [] }, spots: Object.fromEntries(TASKS.map(t => [t.id, { stage: 'new', log: [], hints: 0, deco: null, cut: null, draft: {} }])), ...(DEMO ? JSON.parse(JSON.stringify(DEMO)) : {}) });
   let s = blank(), storeOK = true;
-  try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.v === 2) { s = { ...s, ...o, spots: { ...s.spots, ...o.spots } }; } } catch { /* 记录读不出来时从头开始 */ }
-  let soonT = 0; const save = () => { clearTimeout(soonT); soonT = 0; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { if (storeOK) toast('这台设备存不下记录，先别关掉页面'); storeOK = false; } if (window.AlvinRecords && window.Garden) AlvinRecords.check(); };
+  const player=window.CampusPlayer
+  if(player){
+    const restored=await player.load()
+    if(restored)s=restored
+    document.body.classList.add('cpActive')
+  }else try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.v === 2) { s = { ...s, ...o, spots: { ...s.spots, ...o.spots } }; } } catch { /* 记录读不出来时从头开始 */ }
+  let soonT = 0; const save = () => { clearTimeout(soonT); soonT = 0; if(player)player.save(s);else try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { if (storeOK) toast('这台设备存不下记录，先别关掉页面'); storeOK = false; } if (window.AlvinRecords && window.Garden) AlvinRecords.check(); };
   const soon = () => { clearTimeout(soonT); soonT = setTimeout(save, 400); }, flush = () => { if (soonT) save(); }; addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => document.hidden && flush()); // 打字时等手停下再存，离开页面时补存
   const rec = (id, type, data) => { s.spots[id].log.push({ type, at: Date.now(), ...data }); save(); };
   const first = id => s.spots[id].log.find(e => e.type === 'first');
@@ -1414,7 +2036,7 @@ window.Cover = (() => {
       <button class="medals" data-a="orders" aria-label="施工单，已经修好 ${n} 处">${TASKS.map(t => `<i class="${fixed(t.id) ? 'got' : ''}${passed(t.id) ? ' star' : ''}">${fixed(t.id) ? `<img alt="" src="${icon(t)}">` : NO[t.no - 1]}</i>`).join('')}</button>
       <nav>${window.Town ? Town.buttons(teacher) : ''}${teacher || (window.Town && Town.on) || (window.Workshop && Workshop.on) || (window.Lite && Lite.on) ? '' : `<button data-a="ruler" class="rule ${s.ruler.on ? 'on' : ''}" aria-pressed="${s.ruler.on}"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/></svg>方格尺</button>`}
       <button data-a="sound" aria-label="${s.sound ? '关掉声音' : '打开声音'}" class="ib ${s.sound ? '' : 'off'}"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="wv" d="M16.5 8.5a5 5 0 0 1 0 7M18.8 6a8.5 8.5 0 0 1 0 12"/></svg></button>
-      <button data-a="teacher" class="${teacher ? 'on' : ''}">${past || (teacher && TownLink.served) ? '回教师端' : teacher ? `回到${back ? Lite.name(back) : '花园'}` : TownLink.served ? '教师端' : '老师'}</button>
+      ${player ? player.buttons() : `<button data-a="teacher" class="${teacher ? 'on' : ''}">${past || (teacher && TownLink.served) ? '回教师端' : teacher ? `回到${back ? Lite.name(back) : '花园'}` : TownLink.served ? '教师端' : '老师'}</button>`}
       ${past ? '' : '<button data-a="more" aria-label="更多" class="ib"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>'}</nav>`;
   }
   $('#bar').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || (busy && b.dataset.a !== 'ruler')) return; snd.tap(); ({ ruler() { s.ruler.on = !s.ruler.on; if (s.ruler.on) s.ruler.uses.push({ at: Date.now(), spot: view }); save(); ruler(); bar(); }, orders() { orders(); }, sound() { s.sound = !s.sound; save(); bar(); }, teacher() { if (past || TownLink.served) return TownLink.back(); if (window.Lite && Lite.on) { const id = Lite.at; Lite.hide(); Town.leave(); back = id; setTeacher(true); lite(id); } else if (teacher && back) { const id = back; back = null; setTeacher(false); Town.go(id); } else if (window.Workshop && Workshop.on) { Workshop.hide(); Town.leave(); setTeacher(true); } else if (window.Town && Town.on) { Town.leave(); setTeacher(true); } else setTeacher(!teacher); }, more() { menu(); }, town() { if (teacher) return; Town.show(); } })[b.dataset.a](); });
@@ -1465,7 +2087,7 @@ window.Cover = (() => {
     show('card', true); Scene.frameTo(id); Scene.setHighlight(q.stage === 'new' ? id : null); card(id);
     if (q.stage === 'test') quiz(id);
     if (instant) Scene.place(id); else await Scene.go(id);
-    if (view !== id) return;
+    if (view !== id || TownTalk.isActive(q)&&q.stage!=='done') return;
     if (q.stage === 'new') say(t.alvin.say, 'puzzle'); else if (q.stage === 'try') { const l = builds(id).at(-1); say(result(t, l.value), 'puzzle'); } else if (q.stage === 'teach') say('修好啦！可我还没弄明白，你是怎么算的？', 'happy'); else if (q.stage === 'done') say(t.learn, 'happy');
   }
   function close() {
@@ -1476,14 +2098,46 @@ window.Cover = (() => {
 
   // ---------- 施工单 ----------
   const head = t => `<header class="ch"><span class="no">${t.no}</span><div><h2>${t.title}</h2><small>${t.topic}</small></div><button class="x" data-x aria-label="先离开这里">×</button></header>`;
+  function mountPlan(id,t,q,e,d,visualHelp=false){
+    const lines = !!t.steps[0].draw && ['new', 'try'].includes(q.stage), told = () => { const c = $('#cut'); if (c) c.innerHTML = q.cut ? cutText(q.cut) : lines ? '在图上画线：从边上一个点，拉到另一个点。' : ''; }; told();
+    const level=visualHelp?2:q.stage==='try'||player?Math.min(3,q.hints):0
+    Plan.mount($('#plan'), t, level, { line: q.cut && q.cut.line, onLine: lines ? (line, parts) => { if (!line) return toast('线要从图形里面穿过去'); snd.merge(0); q.cut = { line, names: parts.map(p => p.name), same: Math.abs(parts[0].area - parts[1].area) < 1e-6, ok: Plan.known(parts) }; rec(id, 'tool', { what: '画线分割', cut: q.cut }); told(); } : null, ticks: d.ticks, onCut: () => { snd.merge(1); rec(id, 'tool', { what: JOINED }); }, joined: q.log.some(e => e.what === JOINED), onTick: z => { snd.tap(); d.ticks = d.ticks || []; d.ticks.includes(z) ? d.ticks.splice(d.ticks.indexOf(z), 1) : d.ticks.push(z); save(); const top = e.querySelector('.cb').scrollTop; card(id); e.querySelector('.cb').scrollTop = top; } });
+  }
+  async function teachBuild(id){
+    const t=BY[id],q=s.spots[id],n=t.steps[0].answer
+    q.stage='done';q.draft={};q.deco=[...DECO0[id]]
+    // Construction is a worked demonstration, never a child's submitted answer.
+    q.log.push({type:'build',at:Date.now(),value:n,ok:true,scene:t.repair.after,animation:true},{type:'place',at:Date.now()})
+    busy=true;save();bar();show('card',false);Scene.setHighlight(null)
+    say('谢谢你教我！我按图纸修给你看。','happy')
+    const h=$('#hud')
+    h.innerHTML='<i>艾文施工中</i>'+esc(t.repair.verb)+' <b>0</b> '+esc(t.steps[0].unit)
+    delete h.dataset.c;h.className='on';h.onclick=Scene.skip
+    await wait(300);await Scene.build(id,n,true)
+    h.className='';busy=false
+    Scene.set(id,{deco:q.deco,decoT:performance.now()/1000})
+    Scene.setRenew(fixedCount()===7?1:fixedCount()*.125)
+    if(id==='sea'){Scene.setNight(1);Scene.setSign(SIGN)}
+    Scene.party(Math.min(11,t.pin[0]),Math.min(7.6,t.pin[1]),40);snd.big()
+    if(view!==id)return
+    show('card',true);card(id);say(t.learn,'happy')
+  }
   function card(id) {
     const t = BY[id], q = s.spots[id], e = $('#card'), d = q.draft, u = t.steps[0].unit, hints = t.hints.slice(0, q.hints);
+    if(TownTalk.isActive(q)){
+      const sheet=id==='sea'?`<details class="ttPast"><summary>翻翻施工单</summary>${sheets(TASKS.filter(x=>T.areas[x.id] && x.id!=='sea'))}</details>`:''
+      const top=`<div class="screen${t.steps[0].draw?' tall':''}" id="plan"></div>${t.steps[0].draw?'<p class="cut" id="cut"></p>':''}${sheet}`
+      return TownTalk.mount({e,key:'garden.'+id,q,head:head(t),top,close,next:close,nextLabel:'回花园看看',
+        prepare:round=>mountPlan(id,t,q,e,d,id==='lawn'&&round===2&&q.log.some(a=>a.round===2&&(a.support||['retry','expert'].includes(a.type)))),
+        onHelp:()=>{q.hints=Math.min(3,q.hints+1)},
+        done:()=>teachBuild(id),speak:(r,retry,opening)=>say(r===2?retry||opening:retry?'这一步我还没听懂，能再教我一次吗？':r===1?'请教教我，这道题怎么做？':'让我换道题试试！','puzzle')})
+    }
     const hintBox = q.hints ? `<ol class="hints">${hints.map((h, i) => `<li class="${i === q.hints - 1 ? 'now' : ''}">${h}</li>`).join('')}</ol>` : '';
     let body = '', foot = ''; // foot 是一直看得见的主按钮
     if (q.stage === 'new') {
       body = `<div class="quote">${face('puzzle')}<p>“${nb(t.alvin.say)}”</p></div><h3>艾文说得对吗？</h3>
         <div class="pick2"><button data-j="yes" class="${d.j === 'yes' ? 'on' : ''}">对，就用 <span class="nb">${t.alvin.value} ${u}</span></button><button data-j="no" class="${d.j === 'no' ? 'on' : ''}">不对，我来算</button></div>
-        ${d.j ? `${d.j === 'no' ? `<h3>${t.steps[0].ask}</h3>${numPad(u, d.n || '')}` : ''}<label class="note"><span>先写下你的想法</span><textarea id="why" rows="2" maxlength="120" placeholder="我是这样想的……">${esc(d.why || '')}</textarea></label>${words(t)}` : ''}`; if (d.j) foot = '<button class="go" data-go>开工</button>';
+        ${d.j ? `${d.j === 'no' ? `<h3>${t.steps[0].ask}</h3>${numPad(u, d.n || '')}` : ''}<label class="note"><span>先说说或写下你的想法</span><textarea id="why" rows="2" maxlength="120" placeholder="我是这样想的……">${esc(d.why || '')}</textarea></label>${words(t)}` : ''}`; if (d.j) foot = '<button class="go" data-go>开工</button>';
     } else if (q.stage === 'try') {
       const l = builds(id).at(-1), left = 3 - q.hints;
       body = `<div class="oops"><b>${t.repair.verb} ${l.value} ${u}</b><p>${nb(result(t, l.value))}</p></div>${hintBox}
@@ -1493,14 +2147,13 @@ window.Cover = (() => {
       body = `<div class="yes"><b>${t.steps[0].answer} ${u}，正好！</b><p class="stamp">${stamp(id)}</p></div><label class="note big"><span>教教艾文，你是怎么算的？</span><textarea id="why" rows="4" maxlength="200" placeholder="先……，再……">${esc(d.why || '')}</textarea></label>${words(t)}`; foot = '<button class="go" data-go>讲给艾文听</button>';
     } else body = `<div class="yes"><b>${t.steps[0].answer} ${u}</b><p class="stamp">${stamp(id)}</p><p>${t.solution}</p></div>${timeline(id)}<button class="help" data-r>${passed(id) ? '再做一次小题' : '做小题'}</button>`;
     e.innerHTML = head(t) + `<div class="cb"><div class="screen${t.steps[0].draw ? ' tall' : ''}" id="plan"></div>${t.steps[0].draw ? '<p class="cut" id="cut"></p>' : ''}${q.stage === 'new' || q.stage === 'try' ? `<p class="ask">${nb(t.ask)}</p>${id === 'sea' ? `<button class="help" data-sheet>${d.sheet ? '收起施工单' : '翻翻前面的施工单'}</button>${d.sheet ? sheets(TASKS.filter(x => T.areas[x.id] && x.id !== 'sea')) : ''}` : ''}` : ''}${body}</div>${foot ? `<div class="cf">${foot}</div>` : ''}`;
-    const lines = !!t.steps[0].draw && ['new', 'try'].includes(q.stage), told = () => { const c = $('#cut'); if (c) c.innerHTML = q.cut ? cutText(q.cut) : lines ? '在图上画线：从边上一个点，拉到另一个点。' : ''; }; told();
-    Plan.mount($('#plan'), t, q.stage === 'try' ? q.hints : 0, { line: q.cut && q.cut.line, onLine: lines ? (line, parts) => { if (!line) return toast('线要从图形里面穿过去'); snd.merge(0); q.cut = { line, names: parts.map(p => p.name), same: Math.abs(parts[0].area - parts[1].area) < 1e-6, ok: Plan.known(parts) }; rec(id, 'tool', { what: '画线分割', cut: q.cut }); told(); } : null, ticks: d.ticks, onCut: () => { snd.merge(1); rec(id, 'tool', { what: JOINED }); }, joined: q.log.some(e => e.what === JOINED), onTick: z => { snd.tap(); d.ticks = d.ticks || []; d.ticks.includes(z) ? d.ticks.splice(d.ticks.indexOf(z), 1) : d.ticks.push(z); save(); const top = e.querySelector('.cb').scrollTop; card(id); e.querySelector('.cb').scrollTop = top; } });
+    mountPlan(id,t,q,e,d)
     wire(id, e);
   }
   function wire(id, e) {
     const t = BY[id], q = s.spots[id], d = q.draft, box = e.querySelector('#why'), go = e.querySelector('[data-go]');
     e.querySelector('[data-x]').onclick = () => { snd.tap(); close(); };
-    wirePad(e, v => { d.n = v; soon(); }); if (box) { box.oninput = () => { d.why = box.value; soon(); }; wireWords(e, box); }
+    wirePad(e, v => { d.n = v; soon(); }); if (box) { box.oninput = () => { d.why = box.value; soon(); }; wireWords(e, box); TownVoice.bind(box, d); }
     e.querySelectorAll('[data-j]').forEach(b => b.onclick = () => { snd.tap(); d.j = b.dataset.j; if (d.j === 'yes') d.n = ''; save(); card(id); const c = e.querySelector('.cb'); c.scrollTo({ top: c.scrollHeight, behavior: 'smooth' }); });
     const sh = e.querySelector('[data-sheet]'); if (sh) sh.onclick = () => { snd.tap(); d.sheet = !d.sheet; if (d.sheet && !q.log.some(x => x.type === 'tool' && x.what === '翻看了前面的施工单')) rec(id, 'tool', { what: '翻看了前面的施工单' }); save(); card(id); };
     const h = e.querySelector('[data-help]'); if (h) h.onclick = () => { snd.tap(); q.hints++; rec(id, 'hint', { n: q.hints, text: t.hints[q.hints - 1] }); card(id); e.querySelector('.cb').scrollTop = 0; say(t.hints[q.hints - 1]); };
@@ -1509,13 +2162,13 @@ window.Cover = (() => {
     const need = (el, m) => { toast(m); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); el.classList.remove('miss'); void el.offsetWidth; el.classList.add('miss'); };
     go.onclick = () => {
       const why = (box ? box.value : '').trim();
-      if (q.stage === 'teach') { if (why.length < 4) return need(box, '多说一点，艾文才听得懂'); rec(id, 'teach', { why }); q.stage = 'merge'; q.draft = {}; save(); snd.good(); show('card', false); say(t.learn, 'happy'); setTimeout(() => view === id && merge(id), 2600); return; }
+      if (q.stage === 'teach') { if (why.length < 4) return need(box, '多说一点，艾文才听得懂'); rec(id, 'teach', { why, ...TownVoice.stamp(box) }); q.stage = 'merge'; q.draft = {}; save(); snd.good(); show('card', false); say(t.learn, 'happy'); setTimeout(() => view === id && merge(id), 2600); return; }
       const n = q.stage === 'new' && d.j === 'yes' ? t.alvin.value : val(d.n || '');
       if (n == null || n <= 0) return need(e.querySelector('.num'), '先填一个数'); if (q.stage === 'try' && n === builds(id).at(-1).value) return need(e.querySelector('.num'), '这个数刚才试过了，换一个想想');
       if (t.steps[0].draw && !q.cut && !(q.stage === 'new' && d.j === 'yes')) { e.querySelector('.cb').scrollTop = 0; return need($('#plan'), '先在图上画一条线，分一分'); }
       if (q.stage === 'new' && why.length < 2) return need(box, '先写一点你的想法，再开工');
       if (q.stage === 'try' && why.length < 4) return need(box, '写一写你为什么这样改');
-      if (q.stage === 'new') rec(id, 'first', { agree: d.j === 'yes', value: n, why }); else rec(id, 'revise', { from: builds(id).at(-1).value, value: n, why, hints: q.hints });
+      if (q.stage === 'new') rec(id, 'first', { agree: d.j === 'yes', value: n, why, ...TownVoice.stamp(box) }); else rec(id, 'revise', { from: builds(id).at(-1).value, value: n, why, hints: q.hints, ...TownVoice.stamp(box) });
       work(id, n, q.stage === 'new');
     };
   }
@@ -1583,10 +2236,10 @@ window.Cover = (() => {
   function quiz(id) {
     const t = BY[id], q = s.spots[id], m = $('#modal'), tr = t.transfer, tries = q.log.filter(e => e.type === 'transfer'); say('');
     m.innerHTML = `<div class="paper"><button class="x" data-x aria-label="先放一放">×</button><small>换个地方，自己试一试</small><p class="ask">${nb(tr.ask)}</p>${numPad(tr.unit, q.draft.tn || '')}<label class="note"><span>我的算法</span><textarea id="tw" rows="2" maxlength="160" placeholder="可以列算式">${esc(q.draft.tw || '')}</textarea></label><p class="fb"></p><button class="go" data-go>写好了</button></div>`; m.className = 'on';
-    wirePad(m, v => { q.draft.tn = v; soon(); }); m.querySelector('#tw').oninput = e => { q.draft.tw = e.target.value; soon(); };
+    wirePad(m, v => { q.draft.tn = v; soon(); }); TownVoice.bind(m.querySelector('#tw'), q.draft); m.querySelector('#tw').oninput = e => { q.draft.tw = e.target.value; soon(); };
     m.querySelector('[data-x]').onclick = () => { snd.tap(); if (q.stage === 'test') { q.stage = 'done'; rec(id, 'later', {}); } m.className = ''; close(); };
     m.querySelector('[data-go]').onclick = async () => {
-      const v = val(m.querySelector('#n').value); if (v == null) return toast('先填一个数'); const ok = v === tr.answer; rec(id, 'transfer', { value: v, ok, why: m.querySelector('#tw').value.trim(), nth: q.log.filter(e => e.type === 'transfer').length + 1 });
+      const v = val(m.querySelector('#n').value); if (v == null) return toast('先填一个数'); const ok = v === tr.answer; rec(id, 'transfer', { value: v, ok, why: m.querySelector('#tw').value.trim(), ...TownVoice.stamp(m.querySelector('#tw')), nth: q.log.filter(e => e.type === 'transfer').length + 1 });
       if (!ok) { snd.oops(); m.querySelector('.fb').textContent = `${v} ${tr.unit}还不对。再读一读题，画个图想想。`; m.querySelector('.paper').classList.remove('miss'); void m.offsetWidth; m.querySelector('.paper').classList.add('miss'); return; }
       q.stage = 'done'; q.draft = {}; save(); snd.big(); m.innerHTML = `<div class="paper win"><div class="medal"><img alt="" src="${pic('medal')}"><img alt="" class="em" src="${icon(t)}"></div><h2>${tr.answer} ${tr.unit}，对了！</h2><p>${NO[t.no - 1]} ${t.title}纪念章归你啦</p><div class="quote">${face('happy')}<p>${talk(t.learn)}</p></div><button class="go" data-ok>${id === 'sea' && window.Town ? '回小镇看看' : fixedCount() === 7 ? '看看花园' : '去修下一处'}</button></div>`;
       m.querySelector('[data-ok]').onclick = () => { snd.tap(); m.className = ''; close(); if (id === 'sea' && window.Town) Town.show(); };
@@ -1605,7 +2258,7 @@ window.Cover = (() => {
     const row = (c, k, b, x = '', at) => `<li class="${c}" data-t="${at}"><b>${k}</b><div>${b}${x ? `<q>${esc(x)}</q>` : ''}</div>${tea ? `<time>${clock(at)}</time>` : ''}</li>`;
     return `<ol class="line">${L.map((e, i) => e.type === 'first' ? row('a', '最初的判断', `${e.agree ? '同意艾文，' : '没有照艾文说的，'}写了 <strong>${e.value} ${u}</strong>`, e.why, e.at) : e.type === 'build' ? row(e.ok ? 'ok' : 'bad', '施工', `${t.repair.verb} ${e.value} ${u}。${e.scene}${tea ? ` <button class="lnk" data-play="${i}">看当时的样子</button>` : ''}${tea && !e.ok && mistake(t, e.value) ? `<i>可能是${mistake(t, e.value).why}</i>` : ''}`, '', e.at) : e.type === 'hint' ? row('h', `求助 ${e.n}`, e.text, '', e.at) : e.type === 'tool' ? row('h', '动手', e.cut ? `${cutText({ ...e.cut, ok: true })}${Plan.mini(t, e.cut.line)}` : e.what, '', e.at) : e.type === 'revise' ? row('r', '修改', `${e.from} 改成 <strong>${e.value} ${u}</strong>`, e.why, e.at) : e.type === 'teach' ? row('r', '讲给艾文听', '', e.why, e.at) : e.type === 'transfer' ? row(e.ok ? 'ok' : 'bad', '小题', `第 ${e.nth} 次写 <strong>${e.value} ${t.transfer.unit}</strong>，${e.ok ? '做对了' : '不对'}`, e.why, e.at) : '').join('')}</ol>`;
   }
-  const brief = id => { const f = first(id); if (!f) return fixed(id) ? '已经修好，没有过程记录' : '还没开始'; const L = s.spots[id].log, b = builds(id), a = BY[id].steps[0], hn = L.filter(e => e.type === 'hint').length, tr = L.filter(e => e.type === 'transfer'); return [`先写 ${f.value} ${a.unit}`, b.length > 1 ? `改了 ${b.length - 1} 次` : f.value === a.answer ? '一次做对' : '', hn ? `看了 ${hn} 条提示` : '没有求助', tr.length ? (tr[0].ok ? '小题独立做对' : tr.some(e => e.ok) ? `小题第 ${tr.findIndex(e => e.ok) + 1} 次做对` : '小题还没做对') : '小题还没做'].filter(Boolean).map((x, i, l) => `<span class="nb">${x}${i < l.length - 1 ? '，' : ''}</span>`).join(''); };
+  const brief = id => { if(TownTalk.turns(s.spots[id]).length)return '已讲解 '+TownTalk.turns(s.spots[id]).length+' / 3 轮'; const f = first(id); if (!f) return fixed(id) ? '已经修好，没有过程记录' : '还没开始'; const L = s.spots[id].log, b = builds(id), a = BY[id].steps[0], hn = L.filter(e => e.type === 'hint').length, tr = L.filter(e => e.type === 'transfer'); return [`先写 ${f.value} ${a.unit}`, b.length > 1 ? `改了 ${b.length - 1} 次` : f.value === a.answer ? '一次做对' : '', hn ? `看了 ${hn} 条提示` : '没有求助', tr.length ? (tr[0].ok ? '小题独立做对' : tr.some(e => e.ok) ? `小题第 ${tr.findIndex(e => e.ok) + 1} 次做对` : '小题还没做对') : '小题还没做'].filter(Boolean).map((x, i, l) => `<span class="nb">${x}${i < l.length - 1 ? '，' : ''}</span>`).join(''); };
   function setTeacher(on) { if (on && view) close(); if (!on && view) sync(view); teacher = on; view = null; ruler(); show('card', on); document.body.classList.toggle('teach', on); if (on) { say(''); overview(); } else { $('#card').innerHTML = ''; syncAll(); Scene.go('home').then(nudge); } Scene.frameTo(null); bar(); pins(); $('#pins').classList.remove('hide'); }
   function overview() {
     view = null; Scene.setHighlight(null); $('#card').innerHTML = `<header class="ch"><span class="no">师</span><div><h2>学习过程</h2><small>点花园里任意一处，看当时怎么想的</small></div></header><div class="cb"><ul class="sum7">${TASKS.map(t => `<li><button data-v="${t.id}" ${first(t.id) ? '' : 'disabled'}><b>${NO[t.no - 1]} ${t.title}</b><span>${brief(t.id)}</span></button></li>`).join('')}${window.Workshop && s.puzzle ? `<li><button data-w><b>拼图工坊</b><span>${Workshop.brief()}</span></button></li>` : ''}${window.Lite ? Lite.places.filter(p => Lite.brief(p.id)).map(p => `<li><button data-l="${p.id}"><b>${p.name}</b><span>${Lite.brief(p.id)}</span></button></li>`).join('') : ''}</ul><p class="none">${s.ruler.uses.length ? `方格尺打开过 ${s.ruler.uses.length} 次` : '没有打开过方格尺'}</p><button class="lnk" data-dl>导出记录</button></div>`;
@@ -1640,6 +2293,7 @@ window.Cover = (() => {
   function menu() {
     const m = $('#modal'); m.innerHTML = `<div class="paper"><button class="x" data-x aria-label="关上">×</button><h2>更多</h2><button class="row" data-again>再听一次开场</button><button class="row warn" data-reset>从头开始</button></div>`; m.className = 'on'; const off = () => { m.className = ''; };
     m.querySelector('[data-x]').onclick = off; m.querySelector('[data-again]').onclick = () => { off(); intro(); };
+    if(player){m.querySelector('[data-reset]').onclick=()=>{off();player.restart()};return}
     m.querySelector('[data-reset]').onclick = () => { m.innerHTML = `<div class="paper"><h2>真的从头开始吗？</h2><p>${DEMO ? '后面四处会回到没修的样子，写过的想法也会清掉。花园和工坊保持修好。' : '修好的地方和写过的想法都会清掉，找不回来。'}</p><div class="pick2"><button data-no>不清</button><button class="warn" data-yes>清掉，从头开始</button></div></div>`; m.querySelector('[data-no]').onclick = off; m.querySelector('[data-yes]').onclick = reset; };
   }
   function reset() {

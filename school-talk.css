@@ -1,0 +1,40 @@
+.ttProgress,.ttTop,.ttHelper{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ttProgress span{flex:1;white-space:nowrap;border-radius:11px;background:#eee6d3;color:#746444;text-align:center;font-size:14px;font-weight:800;padding:8px 3px}
+.ttProgress .now{background:#127665;color:#fff}.ttProgress .ok{background:#d9efce;color:#256545}
+.ttPanel{font:16px/1.52 "Microsoft YaHei",sans-serif;color:#243f37;overflow-wrap:anywhere}
+.ttPanel p{margin:5px 0;white-space:pre-wrap}
+.ttPanel small{font-size:12px;color:#46685e}
+.ttQuestion,.ttGiven,.ttSuccess,.ttPast{padding:12px 14px;border-radius:16px;background:#fff;margin-bottom:10px}
+.ttQuestion{border:1px solid #d7e8dd;box-shadow:0 3px 0 #e8ead8}
+.ttTop{color:#056556}.ttTop button{margin-left:auto}
+.ttTop button,.ttHelper button,.ttAsk button{padding:7px 13px;border-radius:14px;font-size:15px;font-weight:800;color:#125e56;background:#e0efe8;cursor:pointer}
+.ttHelper button,.ttAsk button{padding:10px 14px;background:#d9eee8}
+.ttPanel button:disabled,.cf button:disabled{opacity:.6;cursor:default}
+.ttGiven{background:#e8f4fb;color:#244b70}.ttMine,.ttPast summary{color:#176c5a}
+.ttRetry{padding:11px 14px;background:#fff0cf;border:1px solid #edce8b;border-radius:14px;margin:8px 0}
+.ttRetry button{background:transparent;color:#76531c;font-size:14px;text-decoration:underline}
+.ttAsk{margin-top:8px;padding:10px;background:white;border-radius:12px}
+.ttAsk input{font:inherit;display:block;width:100%;border-radius:9px;border:1px solid #afcbbd;background:#f9fff9;padding:9px;user-select:text;margin:8px 0}
+.ttPast{font-size:14px}.ttPast summary{cursor:pointer;font-weight:700}
+.ttSuccess{background:#e0f2df}.ttSuccess b{color:#135b45;font-size:19px}
+.ttPanel .ttNotice{color:#9c4b1b;font-size:14px}.ttPanel .note textarea{font-size:16px}
+.ttBody>*{flex-shrink:0}.ttBody .dictate .micNumber{display:none}
+.ttBody .screen:not(.tall) svg{max-height:min(180px,19vh)}
+.ttBody .note textarea{min-height:66px;max-height:88px}
+.ttControls{display:flex;align-items:flex-start;gap:8px;justify-content:space-between;margin-bottom:9px}
+.ttControls .dictate,.ttControls .ttHelper{margin:0;flex:1;gap:3px;justify-content:center;min-width:0}
+.ttControls .dictate small,.ttControls .ttHelper small{font:12px/1.5 "Microsoft YaHei",sans-serif;display:block;width:100%;text-align:center;color:#46685e}
+.ttControls .micStart,.ttControls .ttHelper button{justify-content:center;width:100%;min-height:39px;border-radius:13px}
+.ttControls .micFix,.ttControls .listening .micStart{white-space:normal}
+.ttControls:has(.listening) .ttHelper,.ttControls:has(.micFix:not([hidden])) .ttHelper{display:none}
+.ttControls .listening .micStart{width:auto}
+.ttControls .ttHelper:only-child{flex-direction:row}
+.ttControls .ttHelper:only-child>*{width:auto}
+@media(max-height:640px){.ttControls .ttHelper small,.ttControls .dictate:not(.listening) small{display:none}}
+.ttBody .ttQuestion{padding:9px 12px}
+.ttBody .ttQuestion p{margin-bottom:0}
+.ttExpert{margin:6px 0 12px;padding:14px 16px;border:1px solid #a9d8e7;border-radius:17px;background:#edf9ff;color:#183e58}
+.ttExpert .ttTop{color:#12516b;margin-bottom:3px}
+.ttExpert .ttPlay{background:#cdebf9;color:#174760}
+.ttExpert p{font-size:17px;line-height:1.75;margin:10px 0 0}
+@media(max-width:390px){.ttProgress span{font-size:12px}.ttPanel{font-size:15px}}

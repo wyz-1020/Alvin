@@ -4,7 +4,7 @@ const read = f => fs.readFileSync(path.join(__dirname, f), 'utf8'), b64 = (f, t)
 const window = {}; new Function('window', read('garden-sprites.js') + ';' + read('garden-lite-data.js'))(window);
 const art = {}; for (const set in window.GARDEN_SPRITES) { art[set] = {}; for (const n in window.GARDEN_SPRITES[set]) art[set][n] = b64(`assets/garden/${set}/${n}.webp`, 'image/webp'); }
 const css = read('garden.css').replace(/url\((assets\/garden\/[^)]+)\)/g, (_, f) => `url(${b64(f, 'font/woff2')})`);
-let html = read('garden.html').replace(/<link rel="stylesheet" href="garden.css">/, () => `<style>${css}</style>`);
+let html = read('garden.html').replace(/<link rel="stylesheet" href="garden.css">/, () => `<style>${css}\n${read('school-player.css')}\n${read('school-talk.css')}</style>`);
 html = html.replace(/<script src="([^"]+)"><\/script>/g, (_, f) => `<script>${f === 'garden-art.js' ? 'window.GARDEN_ART=' + JSON.stringify(art) : read(f).replace(/<\/script/g, '<\\/script')}</script>`);
 if (/(src|href)="(?!data:|#)[^"$]+\.(js|css|webp|png)"/.test(html)) throw Error('还有没嵌入的文件');
 const save = (f, h) => { fs.mkdirSync(path.dirname(path.join(__dirname, f)), { recursive: true }); fs.writeFileSync(path.join(__dirname, f), h); console.log(f, (h.length / 1048576).toFixed(1) + ' MB'); };

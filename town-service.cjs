@@ -188,4 +188,4 @@ function townPage(url){
  const src=fs.readFileSync(file('Alvin-Town.html'),'utf8').replace('<title>','<meta name="alvin-town" content="ready"><title>')
  return url==='/town'?src:src.replace('<script>',()=>'<script>window.GARDEN_DEMO='+JSON.stringify(require('./garden-demo.cjs'))+';</script>\n<script>')
 }
-module.exports={townRequest,townJobs,townPage,bank,soundMath}
+module.exports={townRequest,townJobs,townPage,bank,soundMath,catalog:window}

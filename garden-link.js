@@ -11,7 +11,9 @@ window.TownLink = (() => {
     return out;
   }
   function publish() { try { const records = AlvinRecords.all(); if (!records.length) ['alvin-town-reviews', 'alvin-town-minds', 'alvin-town-report'].forEach(k => localStorage.removeItem(k)); localStorage.setItem(BOARD, JSON.stringify({ v: 1, from: location.href.split('#')[0], at: Date.now(), tasks: tasks(), records })); } catch { /* 存不下时，小镇里的老师查看照样能用 */ } }
-  addEventListener('alvin-records', publish); addEventListener('load', publish);
+  if (!document.querySelector('meta[name="elvin-player"]')) {
+    addEventListener('alvin-records', publish); addEventListener('load', publish);
+  }
   addEventListener('hashchange', () => { if (location.hash.startsWith('#look=')) location.reload(); });
   const back = () => { const at = look ? `=${look.place}.${look.task}` : ''; if (served) location.href = '/#town' + at; else history.back(); };
   return { served, look, publish, back };

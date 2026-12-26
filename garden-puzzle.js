@@ -73,13 +73,19 @@ const Workshop = (() => {
   const steps = i => `<div class="steps">${SETS.map((_, k) => `<i class="${item(k).stage === 'done' ? 'ok' : k === i ? 'now' : ''}"></i>`).join('')}</div>`;
   function side(i) {
     const K = SETS[i], q = item(i), e = $('.side'), head = `<header class="ch"><span class="no">${i + 1}</span><div><h2>${K.title}</h2><small>来自花园的${K.name}</small></div></header>`;
+    if(q.stage!=='play'&&TownTalk.isActive(q)){
+      return TownTalk.mount({e,key:'puzzle.'+K.id,q,head,top:steps(i),nextLabel:i<2?'拼下一块':'工坊修好了',
+        next:()=>{if(i<2)show(i+1);else Town.show()},
+        done:()=>{q.stage='done';q.draft='';G().save();G().snd.good();sparkle();side(i);tell(K.reply,'happy')},
+        speak:(r,retry,opening)=>tell(r===2?retry||opening:retry?'这一步我还没听懂，能再教我一次吗？':r===1?'拼好了，你发现了什么？':'能用刚才的办法再教我一次吗？','puzzle')})
+    }
     let b = `<p class="ask">${K.ask}</p>`;
     if (q.stage === 'play') b += `<p class="cut">${K.turn ? '点一下转一转，拖过去拼起来。' : '拖动剪下的角，拼到右边。'}</p>`;
     else if (q.stage === 'say') b += `<div class="yes"><b>拼成了${K.made}！</b></div><label class="note big"><span>${K.say}</span><textarea id="pw" rows="4" maxlength="200" placeholder="我发现……">${esc(q.draft)}</textarea></label><div class="words">${K.words.map(w => `<button type="button" data-w="${w}">${w}</button>`).join('')}</div><button class="go" data-go>讲给艾文听</button>`;
     else b += `${found(i)}<p class="sumline">${K.sum}</p><button class="go" data-next>${i < 2 ? '拼下一块' : '工坊修好了'}</button>`;
     e.innerHTML = head + `<div class="cb">${steps(i)}${b}</div>`;
-    const t = e.querySelector('#pw'); if (t) { t.oninput = () => { q.draft = t.value; G().save(); }; e.querySelectorAll('[data-w]').forEach(w => w.onclick = () => { G().snd.tap(); const p = t.selectionStart ?? t.value.length; t.value = t.value.slice(0, p) + w.dataset.w + t.value.slice(p); t.focus({ preventScroll: true }); t.selectionStart = t.selectionEnd = p + w.dataset.w.length; t.oninput(); }); }
-    const go = e.querySelector('[data-go]'); if (go) go.onclick = () => { const why = t.value.trim(); if (why.length < 4) { t.classList.remove('miss'); void t.offsetWidth; t.classList.add('miss'); return G().toast('多说一点，艾文才听得懂'); } rec(i, 'say', { why }); q.stage = 'done'; q.draft = ''; G().save(); G().snd.good(); side(i); tell(K.reply, 'happy'); };
+    const t = e.querySelector('#pw'); if (t) { TownVoice.bind(t, q); t.oninput = () => { q.draft = t.value; G().save(); }; e.querySelectorAll('[data-w]').forEach(w => w.onclick = () => { G().snd.tap(); const p = t.selectionStart ?? t.value.length; t.value = t.value.slice(0, p) + w.dataset.w + t.value.slice(p); t.focus({ preventScroll: true }); t.selectionStart = t.selectionEnd = p + w.dataset.w.length; t.oninput(); }); }
+    const go = e.querySelector('[data-go]'); if (go) go.onclick = () => { const why = t.value.trim(); if (why.length < 4) { t.classList.remove('miss'); void t.offsetWidth; t.classList.add('miss'); return G().toast('多说一点，艾文才听得懂'); } rec(i, 'say', { why, ...TownVoice.stamp(t) }); q.stage = 'done'; q.draft = ''; G().save(); G().snd.good(); side(i); tell(K.reply, 'happy'); };
     const nx = e.querySelector('[data-next]'); if (nx) nx.onclick = () => { G().snd.tap(); if (i < 2) return show(i + 1); G().snd.big(); Town.show(); };
   }
   function menu() { // 三块都拼好以后再来

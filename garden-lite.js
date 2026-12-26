@@ -61,10 +61,16 @@ const Lite = (() => {
   }
   function card() {
     const p = BY[at], t = p.items[no], q = S(at).items[no], d = q.draft, e = $('.side'), k = K(); let body = '', foot = '';
+    if(TownTalk.isActive(q)){
+      return TownTalk.mount({e,key:p.id+'.'+t.id,q,head:head(p,no),top:steps(p),nextLabel:no===0?'修下一处':'回小镇看看',
+        next:()=>{if(no<p.items.length-1){no++;start()}else Town.show()},
+        speak:(r,retry,opening)=>tell(r===2?retry||opening:retry?'这一步我还没听懂，能再教我一次吗？':r===1?'请教教我怎么做吧！':'再换道题试一试吧！','puzzle'),
+        onHelp:()=>{q.hints=1;figure(false)},done:()=>work(t,q,t.answer,true)})
+    }
     const ask = t.pick ? `<div class="pick4">${t.pick.map(n => `<button type="button" data-p="${n}" class="${d.n === n ? 'on' : ''}" aria-pressed="${d.n === n}">${ART.icon(n)}${n}</button>`).join('')}</div>` : k.numPad(t.unit, d.n || '');
     if (q.stage === 'new') {
       body = `<div class="quote">${G().face('puzzle')}<p>“${k.nb(t.alvin.say)}”</p></div><h3>艾文说得对吗？</h3><div class="pick2"><button data-j="yes" class="${d.j === 'yes' ? 'on' : ''}">${t.pick ? '对，都能铺满' : `<span class="nb">对，就用</span> <span class="nb">${show(t, t.alvin.value)}</span>`}</button><button data-j="no" class="${d.j === 'no' ? 'on' : ''}">不对，我来${t.pick ? '选' : '算'}</button></div>
-        ${d.j ? `${d.j === 'no' ? `<h3>${t.q}</h3>${ask}` : ''}<label class="note"><span>先写下你的想法</span><textarea id="why" rows="2" maxlength="120" placeholder="我是这样想的……">${esc(d.why || '')}</textarea></label>${k.words(t)}` : ''}`; if (d.j) foot = '<button class="go" data-go>开工</button>';
+        ${d.j ? `${d.j === 'no' ? `<h3>${t.q}</h3>${ask}` : ''}<label class="note"><span>先说说或写下你的想法</span><textarea id="why" rows="2" maxlength="120" placeholder="我是这样想的……">${esc(d.why || '')}</textarea></label>${k.words(t)}` : ''}`; if (d.j) foot = '<button class="go" data-go>开工</button>';
     } else if (q.stage === 'try') {
       const l = builds(q).at(-1); body = `<div class="oops"><b>${t.did(l.value)}</b><p>${k.nb(result(t, l.value))}</p></div>${q.hints ? `<ol class="hints"><li class="now">${t.hint}</li></ol>` : '<button class="help" data-help><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5.9 1.2.9 2V16h5.4v-.2c0-.8.3-1.5.9-2A6 6 0 0 0 12 3Z"/></svg>求助，给一条提示</button>'}
         <h3>${t.pick ? t.q : '改成多少？'}</h3>${ask}<label class="note"><span>我改了什么，为什么</span><textarea id="why" rows="2" maxlength="160" placeholder="刚才……，现在……">${esc(d.why || '')}</textarea></label>${k.words(t)}`; foot = '<button class="go" data-go>重新施工</button>';
@@ -73,7 +79,7 @@ const Lite = (() => {
   }
   function wire(t, q, e) {
     const k = K(), d = q.draft, box = e.querySelector('#why'), go = e.querySelector('[data-go]'), nx = e.querySelector('[data-next]'), redo = () => { const c = e.querySelector('.cb'), top = c.scrollTop; card(); e.querySelector('.cb').scrollTop = top; };
-    k.wirePad(e, v => { d.n = v; k.soon(); }); if (box) { box.oninput = () => { d.why = box.value; k.soon(); }; k.wireWords(e, box); }
+    k.wirePad(e, v => { d.n = v; k.soon(); }); if (box) { box.oninput = () => { d.why = box.value; k.soon(); }; k.wireWords(e, box); TownVoice.bind(box, d); }
     e.querySelectorAll('[data-j]').forEach(b => b.onclick = () => { G().snd.tap(); d.j = b.dataset.j; if (d.j === 'yes') d.n = ''; G().save(); card(); const c = e.querySelector('.cb'); c.scrollTo({ top: c.scrollHeight, behavior: 'smooth' }); });
     e.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { G().snd.tap(); d.n = b.dataset.p; G().save(); redo(); if (q.stage === 'try' && q.hints) figure(true); });
     const h = e.querySelector('[data-help]'); if (h) h.onclick = () => { G().snd.tap(); q.hints = 1; rec(q, 'hint', { n: 1, text: t.hint }); card(); figure(false); $('.fig .tip')?.animate([{ opacity: 0 }, { opacity: 1 }], 500); tell(t.hint, 'alvin'); };
@@ -84,19 +90,20 @@ const Lite = (() => {
       if (v == null || v <= 0) return need(field, t.pick ? '先选一种砖' : '先填一个数'); if (t.whole && v % 1) return need(field, `${t.unit}数要填整数`);
       if (last && last.value === v) return need(field, t.pick ? '这种刚才试过了，换一种想想' : '这个数刚才试过了，换一个想想');
       if (why.length < (q.stage === 'new' ? 2 : 4)) return need(box, q.stage === 'new' ? '先写一点你的想法，再开工' : '写一写你为什么这样改');
-      if (q.stage === 'new') rec(q, 'first', { agree, value: v, why }); else rec(q, 'revise', { from: last.value, value: v, why, hints: q.hints }); work(t, q, v);
+      if (q.stage === 'new') rec(q, 'first', { agree, value: v, why, ...TownVoice.stamp(box) }); else rec(q, 'revise', { from: last.value, value: v, why, hints: q.hints, ...TownVoice.stamp(box) }); work(t, q, v);
     };
   }
 
   // ---------- 施工 ----------
-  async function work(t, q, v) {
-    const ok = same(t, v), p = BY[at], me = ++run, live = () => on && me === run; q.draft = {}; rec(q, 'build', { value: v, ok, scene: result(t, v) || p.after[no] }); q.stage = ok ? 'done' : 'try'; G().save();
+  async function work(t, q, v, animation=false) {
+    const ok = same(t, v), p = BY[at], me = ++run, live = () => on && me === run; q.draft = {}; q.stage = ok ? 'done' : 'try'; rec(q, 'build', { value: v, ok, scene: result(t, v) || p.after[no], animation });
     root.classList.add('work'); G().snd.tap(); tell('艾文施工中，看好啦！', 'alvin'); await wait(320); if (!live()) return; board(t, v, { live: true }, `<i>艾文施工中</i>${t.did(v)}`); for (let i = 0; i < 9; i++) setTimeout(() => live() && G().snd.drop(i), i * 190); await wait(2700); if (!live()) return;
     if (!ok) { G().snd.oops(); tell(result(t, v), 'puzzle'); await wait(1500); if (!live()) return; root.classList.remove('work'); card(); figure(false); return; }
     G().snd.good(); tell(t.right || `${show(t, v)}，正好！`, 'happy'); await wait(1500); if (!live()) return; root.classList.add('look'); await wait(420); if (!live()) return; scene(progress(at)); party(); if (progress(at) >= 1) G().snd.big(); tell(`${p.after[no]}！`, 'happy'); await wait(2300); if (!live()) return; tell(t.learn, 'happy'); root.classList.remove('work'); card();
   }
   function start(intro) { // 摆好当前这一题
     const t = BY[at].items[no], q = S(at).items[no], l = builds(q).at(-1); run++; root.classList.remove('work'); scene(progress(at), true); root.classList.toggle('look', q.stage === 'done'); card(); if (q.stage !== 'done') figure(false);
+    if(TownTalk.isActive(q)){if(q.stage==='done')tell(t.learn,'happy');return}
     tell(q.stage === 'new' ? t.alvin.say : q.stage === 'try' ? (q.hints ? t.hint : result(t, l.value)) : t.learn, q.stage === 'done' ? 'happy' : 'puzzle');
     if (intro && q.stage === 'new') { const me = run; root.classList.add('look', 'away'); tell(no ? t.alvin.say : `看，${BY[at].before}！我们来修吧！`, 'puzzle'); setTimeout(() => { if (!on || me !== run) return; root.classList.remove('look', 'away'); tell(t.alvin.say, 'puzzle'); }, 1900); }
   }
@@ -114,10 +121,11 @@ const Lite = (() => {
   // ---------- 过程：孩子和老师都看这一份 ----------
   const clock = t => new Date(t).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Shanghai' });
   function story(t, q, tea) {
+    if (TownTalk.turns(q).length) return TownTalk.history(q);
     if (!q.log.length) return '<p class="none">这里还没有记录。</p>'; const row = (c, k, b, x, e) => `<li class="${c}" data-t="${e.at}"><b>${k}</b><div>${b}${x ? `<q>${esc(x)}</q>` : ''}</div>${tea ? `<time>${clock(e.at)}</time>` : ''}</li>`;
     return `<ol class="line">${q.log.map(e => e.type === 'first' ? row('a', '最初的判断', `${e.agree ? '同意艾文，' : '没有照艾文说的，'}${t.pick ? (e.agree ? '觉得' : '选了') : '写了 '}<strong>${show(t, e.value)}</strong>`, e.why, e) : e.type === 'build' ? row(e.ok ? 'ok' : 'bad', '施工', `${t.did(e.value)}。${e.scene}${/[。！]$/.test(e.scene) ? '' : '。'}${tea ? `<span class="ltmini">${ART.draw(t.id, e.value)}</span>${!e.ok && e.value === t.alvin.value ? `<i>可能是${t.why}</i>` : ''}` : ''}`, '', e) : e.type === 'hint' ? row('h', '求助', e.text, '', e) : e.type === 'revise' ? row('r', '修改', `${show(t, e.from)} 改成 <strong>${show(t, e.value)}</strong>`, e.why, e) : '').join('')}</ol>`;
   }
-  const brief1 = (t, q) => { const f = q.log.find(e => e.type === 'first'), n = builds(q).length; if (!f) return '还没开始'; return [t.pick ? (f.agree ? '先觉得都能铺满' : `先选${f.value}`) : `先写 ${show(t, f.value)}`, n > 1 ? `改了 ${n - 1} 次` : same(t, f.value) ? '一次做对' : '', q.hints ? '看了提示' : '没有求助', q.stage === 'done' ? '' : '还没修好'].filter(Boolean).map((x, i, l) => `<span class="nb">${x}${i < l.length - 1 ? '，' : ''}</span>`).join(''); };
+  const brief1 = (t, q) => { if(TownTalk.turns(q).length)return '已讲解 '+TownTalk.turns(q).length+' / 3 轮'; const f = q.log.find(e => e.type === 'first'), n = builds(q).length; if (!f) return '还没开始'; return [t.pick ? (f.agree ? '先觉得都能铺满' : `先选${f.value}`) : `先写 ${show(t, f.value)}`, n > 1 ? `改了 ${n - 1} 次` : same(t, f.value) ? '一次做对' : '', q.hints ? '看了提示' : '没有求助', q.stage === 'done' ? '' : '还没修好'].filter(Boolean).map((x, i, l) => `<span class="nb">${x}${i < l.length - 1 ? '，' : ''}</span>`).join(''); };
   const brief = id => { const p = peek(id); return !p || !p.items.some(q => q.log.length) ? '' : BY[id].items.map((t, i) => p.items[i].log.length ? `${t.title}：${brief1(t, p.items[i])}` : `${t.title}：还没开始`).join('<br>'); };
   const review = id => `<p class="cut">${BY[id].topic}</p>` + BY[id].items.map((t, i) => { const q = (peek(id) || blank(BY[id])).items[i]; return `<h3>${i + 1} ${t.title}</h3><p class="ask">${K().nb(t.ask)}</p>${story(t, q, true)}<details><summary>参考算法</summary><p>${t.solution}</p></details>`; }).join('');
   function look(id, task, when, type) { // 教师端点回来：背景和图纸回到那一刻，不改孩子的存档

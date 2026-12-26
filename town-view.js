@@ -9,7 +9,7 @@ function townData(){
  }catch{return null}
 }
 const townSaved=()=>{try{return JSON.parse(localStorage.getItem(townReviewKey))||{}}catch{return {}}}
-const townKey=x=>x.place+'.'+x.task
+
 function townHome(){
  if(rehearsal||connectedStudent)return ''
  if(document.querySelector('meta[name="alvin-teacher"]'))return townBase()
@@ -18,76 +18,9 @@ function townHome(){
 // 回到孩子刚才用的那一版：正常版或路演版
 const townBase=()=>location.protocol==='file:'?townData()?.from||'Alvin-Town.html':/\/town-demo$/.test(townData()?.from||'')?'/town-demo':'/town'
 const townLook=e=>esc(townBase()+'#look='+[e.place,e.task,e.at,e.type].join('.'))
-const townValue=e=>e.value==null?'':esc(e.value)+(e.unit?' '+esc(e.unit):'')
+
 const townTime=t=>new Date(t).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Shanghai'})
 
-// 同一道题的记录，加上几个常用的结论
-function townTrail(d,key){
- const list=d.records.filter(e=>townKey(e)===key),of=t=>list.filter(e=>e.type===t)
- const tries=[...of('first'),...of('revise')].sort((a,b)=>a.at-b.at),last=tries.at(-1)
- return {list,tries,last,first:of('first')[0],hints:of('hint'),reasons:of('reason'),quiz:of('quiz'),
-  wrong:tries.find(e=>!e.ok),fixed:tries.find((e,i)=>e.ok&&tries.slice(0,i).some(x=>!x.ok))}
-}
-function townSteps(d,key){
- const steps=[]
- for(const e of townTrail(d,key).list){
-  if(e.type==='first'||e.type==='quiz')steps.push({type:e.type,value:e.value,words:e.words,unit:e.unit,at:e.at})
-  if(e.type==='hint')steps.push({type:'hint'})
-  if(e.type==='revise')steps.push({type:'revise',value:e.value,words:'',unit:e.unit,at:e.at})
-  if(e.type==='reason'){
-   const prior=steps.at(-1)
-   if(prior?.type==='revise'&&prior.at===e.at)prior.words=e.words
-   else steps.push({type:'reason',value:null,words:e.words,unit:'',at:e.at})
-  }
- }
- return steps
-}
-function townBrief(t,x){
- if(!x.list.length)return t.done?'已修好，没有过程记录':'还没开始'
- if(t.place==='puzzle')return x.reasons.length?'拼好了，讲了发现':'拼好了'
- return [x.first?'先写 '+townValue(x.first):'',
-  x.tries.length>1?'改了 '+(x.tries.length-1)+' 次':x.first?.ok?'一次做对':'',
-  x.hints.length?'看了 '+x.hints.length+' 条提示':'没有求助',
-  t.quiz&&t.done?x.quiz.length?x.quiz[0].ok?'小题一次做对':x.quiz.some(e=>e.ok)?'小题第 '+(x.quiz.findIndex(e=>e.ok)+1)+' 次做对':'小题还没做对':'小题还没做':''].filter(Boolean).join('，')
-}
-
-const townQuote=e=>({text:[e.value==null?'':'<i>写的数</i>'+townValue(e),e.words?'<i>原话</i>“'+esc(e.words)+'”':''].filter(Boolean).join('　')})
-// 没有 DeepSeek 时的五维观察，只看记录里有没有依据
-function townObserve(t,x){
- const said=[...x.tries.map(e=>({...e,words:e.type==='first'?e.words:x.reasons.find(r=>r.at===e.at)?.words||''})),...x.reasons.filter(r=>!x.tries.some(e=>e.at===r.at))].sort((a,b)=>a.at-b.at)
- const key=w=>t.words.some(k=>w.includes(k.replace(/\s/g,'')))||/[×÷+−\-*/=乘除加减]/.test(w)
- const flat=e=>String(e.words||'').replace(/\s/g,'')
- const why=e=>flat(e).length>=8&&key(flat(e))&&/因为|所以|才|只|一半|两个|要|不是|应该|原来|得到|拼|[=÷−]/.test(flat(e))
- const quote=townQuote
- const row=(level,note,ask,...from)=>({level,note,ask,quotes:from.filter(Boolean).map(quote)})
- const good=said.filter(e=>e.ok!==false&&why(e)),spoken=said.filter(e=>flat(e)),last=said.at(-1),right=x.last?.ok
- const ask='你能指着图，再讲一遍为什么这样算吗？',fixed=said.find(e=>x.fixed&&e.at===x.fixed.at),before=x.fixed&&said.filter(e=>e.at<x.fixed.at&&e.ok===false).at(-1)
- const helped=x.hints.length&&said.filter(e=>e.at>x.hints[0].at)
- const quizLast=x.quiz.at(-1)
- return [
-  !said.length?row(0,'还没有写过想法。',ask):
-   t.answer!=null&&!right?row(2,'最后写的数和答案不一样。',t.hints[0]||ask,last):
-   good.length?row(3,t.answer==null?'说到了图形之间的关系。':'结果正确，也说到了关键的数量关系。',ask,good.at(-1)):
-   row(1,t.answer==null?'写了发现，关系还可以说得更清楚。':'结果正确，理由还可以再问一问。',ask,last),
-  !spoken.length?row(0,'还没有写过文字。','先做什么，再做什么？'):
-   spoken.filter(why).length>1||spoken.some(e=>why(e)&&flat(e).length>=16)?row(3,'能用自己的话说出做法和理由。','换一种说法，讲给没做过的同学听听？',spoken.find(why)):
-   spoken.some(why)?row(1,'说出了一部分理由。','先做什么，再做什么？',spoken.find(why)):
-   row(2,'写得比较短，还看不出想法。','先做什么，再做什么？',spoken[0]),
-  !x.wrong?row(0,t.answer==null?'这一处没有对错可比较。':'一次做对，没有改的过程。',t.mistakes[0]?'如果有人写 '+t.mistakes[0].value+(t.unit?' '+t.unit:'')+'，你觉得他是怎么想的？':ask):
-   !x.fixed?row(2,'写错以后还没有改对。',t.hints[0]||ask,said.find(e=>e.ok===false)):
-   why(fixed||{})?row(3,'改对了，也写了为什么改。','原来的数算的是哪一部分？',before,fixed):
-   row(1,'改对了，错在哪里还可以再问一问。','原来的数算的是哪一部分？',before,fixed),
-  !t.quiz?row(0,'这一处没有换情境的小题。','换一组数，你还会这样算吗？'):
-   !quizLast?row(0,'小题还没有做。',t.quiz.ask):
-   !quizLast.ok?row(2,'小题还没有做对。','这道小题和刚才那道，哪里一样，哪里不一样？',quizLast):
-   flat(quizLast)?row(3,x.quiz.length>1?'小题改对了，写了算法。':'换了情境也做对了，写了算法。','你怎么知道要这样算？',quizLast):
-   row(1,'小题做对了，没有写算法。','你怎么知道要这样算？',quizLast),
-  !x.hints.length?row(0,'没有求助，不影响评价。','卡住的时候，你会先看图还是先看提示？'):
-   !helped.length?row(0,'看了提示，还没有新的想法。','这条提示让你想到了什么？'):
-   helped.some(why)&&(right||t.answer==null)?row(3,'看过提示后，用自己的话说出了理由。','不看提示，你能自己再讲一遍吗？',helped.find(why)):
-   right?row(1,'看过提示后改对了，怎么用上提示还可以问一问。','这条提示让你想到了什么？',helped.at(-1)):
-   row(2,'看过提示后还没有改对。','这条提示让你想到了什么？',helped.at(-1))]
-}
 const townDims=rows=>rows.map((r,i)=>`<details><summary><b>${dimensions[i]}</b><span class="level l${r.level}">${evidenceLevels[r.level]}</span></summary><p>${esc(r.note)}</p>${r.quotes.map(q=>'<blockquote>'+q.text+'</blockquote>').join('')}<p><b>可以追问</b>　${esc(r.ask)}</p></details>`).join('')
 
 // AI 建议：老师点了才发，结果存在本机，记录有变化就提示重新看

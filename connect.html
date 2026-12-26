@@ -13,15 +13,15 @@ aside{border-left:4px solid #f7c062;background:#fff8e7;border-radius:3px 10px 10
 </style>
 <main>
 <b>Elvin小镇　·　教师设置</b>
-<h1>让艾文听懂孩子的讲法</h1>
-<p>使用 DeepSeek Flash 生成追问、试讲和专家提示，也可辅助备课、推荐课堂题和分析讲解。</p>
+<h1>让艾文和老师一起使用 DeepSeek</h1>
+<p>一次连接即可开启艾文追问、学生求助和教师三维评阅。断开后继续使用本机问题、提示与观察。</p>
 <!--feedback-->
 <form method="post" action="/connect" autocomplete="off">
 <label for="key">DeepSeek API 密钥</label>
 <input type="password" id="key" name="key" placeholder="在本机粘贴新密钥" data-key-field maxlength="164" autocomplete="off" spellcheck="false">
 <!--env-->
 <p><small>密钥在本机服务内存中使用，验证时发往 DeepSeek。请勿让浏览器保存密钥。未配置环境变量时，重启服务后需重新输入。</small></p>
-<aside>连接测试会发送一道虚构的加法题。对话发送当前任务、最近十条相关文字与教具操作。教师打开完成情况后会自动评阅新增或更新的讲解，每份最多发送本课 30 条对话文字，含艾文追问与专家提示。教师推荐题发送本课统计数，综合分析另附求助层级及课堂数值是否正确。调用消耗 API 额度，请用匿名示例。本机听写在这台电脑上处理，浏览器听写可能使用在线语音服务。照片、黑板图和录音附件留在本机。</aside>
+<aside>测试时发送一道加法题。连接后，追问和求助会发送本题条件、已提交的讲解及求助文字。三轮完成后自动评阅，包含本题参考解法和变式。当前未归档、待评阅的报告也会自动补评。调用消耗 API 额度，请用匿名示例。不会附加账号、名单或原始录音。额外任务与备课笔记留在本机。</aside>
 <button type="submit">测试并连接 DeepSeek　→</button>
 </form>
 <footer><a href="/">返回Elvin小镇</a></footer>

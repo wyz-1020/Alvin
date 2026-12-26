@@ -69,7 +69,7 @@ const ctx=vm.createContext({
  }
 })
 const run=code=>vm.runInContext(code,ctx)
-const code=['course.js','unit.js','dialogue.js','teaching.js','teaching-tools.js','ink.js','model-chat.js','voice.js'].map(name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8')).join('\n')
+const code=['course.js','unit.js','dialogue.js','teaching.js','teaching-tools.js','ink.js','model-chat.js','voice-capture.js','voice.js'].map(name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8')).join('\n')
 run(code+'\n'+[
  'const s={day:8,logs:[],responses:[],dialogue:makeLesson(UNIT[7])}',
  'function teachScreen(){if($("#words"))$("#words").value=s.note||"";voicePaint()}',

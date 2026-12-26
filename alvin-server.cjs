@@ -8,6 +8,7 @@ const voice=require('./windows-voice.cjs')
 const {verification}=require('./verification.js')
 const {createClasses}=require('./classroom.cjs')
 const {townRequest,townJobs,townPage}=require('./town-service.cjs')
+const {createSchool}=require('./school.cjs')
 
 const HOST = '127.0.0.1'
 const PORT = 17643
@@ -213,13 +214,30 @@ async function generate(secret,input,request,signal){
  return result
 }
 const validKey=key=>/^sk-[a-zA-Z0-9_-]{12,160}$/.test(key)
-function createServer({request=fetch,envKey=process.env.DEEPSEEK_API_KEY||'',auto=false,port=PORT,voiceEngine=voice.enabled?voice.defaultVoice:null,classDirectory=file('class-data')}={}){
+function createServer({request=fetch,envKey=process.env.DEEPSEEK_API_KEY||'',auto=false,schoolEnabled=false,port=PORT,voiceEngine=voice.enabled?voice.defaultVoice:null,classDirectory=file('class-data')}={}){
  const classes=createClasses({directory:classDirectory,page})
  const handleVoice=voiceEngine&&voice.voiceEndpoint(voiceEngine)
  let activeKey='',session='',inFlight=0,times=[]
  // 双击启动时密钥来自本机钥匙串，打开教师页就已连接。手动断开后不再自动连。
  if(auto&&validKey(envKey)){activeKey=envKey;session=randomUUID()}
  const automatic=session
+ const school=schoolEnabled?createSchool({directory:classDirectory,connected:()=>!!activeKey,
+  disconnect:()=>{activeKey='';session=''},
+  assess:async input=>{
+   const before=session
+   if(!activeKey||inFlight>=2)fail('busy')
+   inFlight++
+   try{
+    const result=input.role==='schoolBook'?await require('./school-books.cjs').model(input,
+     (system,context)=>completion(activeKey,system,context,request,null,{ms:55000,max:3200}),clean)
+     :input.role==='schoolTutor'?await require('./school-tutor.cjs').model(input,
+     (system,context)=>completion(activeKey,system,context,request,null,{ms:input.mode==='grade'?21500:11000,max:input.mode==='grade'?1200:input.mode==='check'&&input.round===2?520:220}),clean)
+     :await generate(activeKey,input,request)
+    if(!before||session!==before)fail('login')
+    return result
+   }finally{inFlight--}
+  }}):null
+ if(school&&automatic)school.resume()
  const server=http.createServer(async(req,res)=>{
   const host=HOST+':'+server.address().port
   const trusted=req.headers.host===host
@@ -250,21 +268,41 @@ function createServer({request=fetch,envKey=process.env.DEEPSEEK_API_KEY||'',aut
   let computing=false
   try{
    if(!trusted)return send(403,{error:messages.origin})
+   if(school){
+    if(req.url==='/api/desk'||req.url==='/api/player')return school.handle(req,res,host,send)
+    const play=req.url==='/town'||req.url==='/town-demo'||(req.url==='/api/voice/listen'&&req.method==='POST'&&school.identity(req,false))
+    if(req.method==='GET'&&req.url==='/student')return redirect('/town')
+    if(req.url!=='/api/status'&&req.url!=='/favicon.ico'&&!school.identity(req,!play)){
+     if(req.method==='GET')return html(school.loginPage(play?'player':'desk',req.url==='/town-demo'))
+     return send(401,{error:'请先登录教师账号。'})
+    }
+   }
    if(req.method==='GET'){
     if(req.url==='/connect')return connectPage()
     if(req.url==='/api/status')return send(200,{app:'Alvin',model:MODEL,connected:authorized})
     if(req.url==='/favicon.ico'){res.writeHead(204);return res.end()}
+    if(school&&(req.url==='/'||req.url==='/Alvin.html')){
+     if(automatic&&session===automatic&&!authorized){
+      res.setHeader('Set-Cookie','alvinSession='+session+'; HttpOnly; SameSite=Strict; Path=/')
+     }
+     const source=fs.readFileSync(file('school-desk.html'),'utf8')
+     return html(source.replace('/* desk-style */',()=>fs.readFileSync(file('school-desk.css'),'utf8'))
+      .replace('/* desk-script */',()=>fs.readFileSync(file('school-desk.js'),'utf8')
+       .replace('/* textbook-panel */',()=>fs.readFileSync(file('school-materials.js'),'utf8'))))
+    }
     const townView=townPage(req.url)
     if(townView){
-     res.setHeader('Content-Security-Policy',"default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
-     return html(townView)
+     res.setHeader('Content-Security-Policy',"default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
+     const identity=school?.player(req)
+     const speech=handleVoice?'<meta name="alvin-voice" content="local">':''
+     return html(identity?townView.replace('<title>','<meta name="elvin-player" content="'+identity.id+'" data-name="'+identity.name+'">'+speech+'<title>'):townView)
     }
     if(!['/','/Alvin.html','/student'].includes(req.url))return send(404,{error:'找不到页面'})
     if(automatic&&session===automatic&&!authorized&&req.url!=='/student'){
      res.setHeader('Set-Cookie','alvinSession='+session+'; HttpOnly; SameSite=Strict; Path=/')
      authorized=true
     }
-    const role=req.url==='/student'?'<meta name="alvin-pupil" content="local">':'<meta name="alvin-teacher" content="ready"><meta name="alvin-class" content="ready">'
+    const role=req.url==='/student'?'<meta name="alvin-pupil" content="local">':'<meta name="alvin-teacher" content="ready">'+(school?'<meta name="elvin-desk" content="ready">':'<meta name="alvin-class" content="ready">')
     const tag='<meta name="alvin-service" content="'+(authorized?'active':'ready')+'">'+role+(handleVoice?'<meta name="alvin-voice" content="windows">':'')
     return html(fs.readFileSync(page,'utf8').replace('<title>',tag+'<title>'))
    }
@@ -295,6 +333,7 @@ function createServer({request=fetch,envKey=process.env.DEEPSEEK_API_KEY||'',aut
     if(test.text!=='5')fail('format')
     if(pending.signal.aborted)return
     activeKey=key;session=randomUUID()
+    school?.resume()
     res.setHeader('Set-Cookie','alvinSession='+session+'; HttpOnly; SameSite=Strict; Path=/')
     return redirect('/#connected')
    }
@@ -316,13 +355,14 @@ function createServer({request=fetch,envKey=process.env.DEEPSEEK_API_KEY||'',aut
   }finally{if(computing)inFlight--}
  })
  server.on('close',classes.stopSharing)
+ if(school)server.on('close',school.stop)
  server.requestTimeout=30000
  return server
 }
 if(require.main===module){
- const app=createServer({auto:process.env.ALVIN_AUTO==='1'})
+ const app=createServer({auto:process.env.ALVIN_AUTO==='1',schoolEnabled:true})
  delete process.env.DEEPSEEK_API_KEY
  app.on('error',e=>{console.error(e.code==='EADDRINUSE'?'17643 端口已被占用。':'Elvin小镇没有启动成功。');process.exitCode=1})
- app.listen(PORT,HOST,()=>console.log('Elvin小镇: http://'+HOST+':'+PORT+'/connect'))
+ app.listen(PORT,HOST,()=>console.log('Elvin小镇: http://'+HOST+':'+PORT+'/'))
 }
 module.exports={createServer,promptFor,generate,MODEL}
