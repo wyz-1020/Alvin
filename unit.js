@@ -1,5 +1,5 @@
 // The selected lesson is a preview. Only publication changes the active task.
-let previewId=0, classicTeacher=false
+let previewId=0,teacherStep=0
 const unitCard=(rec=s)=>UNIT[rec.day-1]
 const numLabel=n=>String(n).padStart(2,'0')
 function validateDay(rec){
@@ -7,7 +7,8 @@ function validateDay(rec){
  return Number.isInteger(rec.day)&&!!unitCard(rec)&&(!rec.responses||Array.isArray(rec.responses))&&(!rec.clues||Array.isArray(rec.clues))
 }
 function selectCard(id){
- previewId=id
+ if(!UNIT[id-1])return
+ previewId=id;teacherStep=0
  if(dlg.open)dlg.close()
  unitTeacher()
 }
@@ -16,122 +17,121 @@ function unitMap(){
  weeks.map((name,w)=>'<h3>第 '+(w+1)+' 周 · '+name+'</h3>'+UNIT.slice(w*5,w*5+5).map(c=>
  `<button class="listbtn" onclick="selectCard(${c.id})">${numLabel(c.id)}　${c.name}<span>${c.pre.length?'先修 '+c.pre.map(numLabel).join(' / '):'起点'} ›</span></button>`).join('')).join(''))
 }
-function unitTeacher(){
- const c=UNIT[(previewId||s.day||1)-1]||UNIT[0],a=unitCard()
- const last=s.proof.at(-1),match=s.responses?.some(x=>Number(x)===a?.wrong)
- const action=!a?'当前为广场快速演示。':last?(last.ok?'课堂数值正确。请孩子指着图再讲一次依据。':'课堂作答有误。建议先复演，再请孩子说明哪一步改了。'):match?'曾出现 '+a.wrong+' '+a.unit+'。先核实思路。'+a.hint:s.complete?'已收到讲解，建议换情境独立试一题。':'先收集孩子的思路，再用课堂题验证。'
- main.innerHTML=`<div class="bar"><div><small>五年级上册　/　第六单元与自编拓展</small><h1>多边形的面积与有趣的密铺</h1></div>
- <div class="unit-tools"><button onclick="unitMap()">知识图谱</button><button onclick="materials()">↑　上传教材</button><button onclick="classicMode()">广场快速演示</button></div></div>
- <div class="cols staff unit-staff"><section>
- <div class="row"><h2>单元备课</h2><small>4 周 · 20 次任务</small></div>
- <div class="uweek">${weeks.map((name,w)=>`<button class="${w+1===c.week?'marked':''}" onclick="selectCard(${w*5+1})">第 ${w+1} 周</button>`).join('')}</div>
- <label class="upick">${weeks[c.week-1]}<select id="day" aria-label="选择课次" onchange="selectCard(+this.value)">
- ${weeks.map((w,i)=>`<optgroup label="第 ${i+1} 周 · ${w}">${UNIT.slice(i*5,i*5+5).map(q=>`<option value="${q.id}" ${q.id===c.id?'selected':''}>${numLabel(q.id)}　${q.name}</option>`).join('')}</optgroup>`).join('')}</select></label>
- <div class="uhead"><small>${c.source}</small><h3>${c.goal}</h3></div>
- <div class="usplit">${unitDiagram(c.id)}<div><b>${c.place}</b><p>${c.task}</p></div></div>
- <div class="row umark"><button id="publish-day" class="primary" onclick="publishDay(${c.id})">${c.id===s.day?'重新发布':'发布第 '+numLabel(c.id)+' 课'}　→</button>
- ${c.id<20?`<button onclick="selectCard(${c.id+1})">预览下一课　›</button>`:''}</div>
- <details class="ulist"><summary>参考解法与典型错误</summary><p>${c.solution}</p><p>若回答 ${c.wrong} ${c.unit}，可能${c.misconception}请先问　${c.hint}</p><b>观察点</b>　${c.evidence}</details>
- <details class="ulist"><summary>专家提示与三种挑战</summary><p>提示　${c.hint}</p><p>类比　${c.example}</p><p>示范　${c.solution}</p>${challengeData(c).map(x=>'<p><b>'+x[0]+'</b>　'+x[1]+'<br>'+x[2]+'</p>').join('')}</details>
- <details class="ulist"><summary>课堂验证题与参考解法</summary><p>${c.check}</p><p>${c.review}</p></details>
- <p class="notice">建设用途　${c.project}</p>
- <small>先修　${c.pre.map(id=>`<button onclick="selectCard(${id})">${numLabel(id)} ${UNIT[id-1].name}</button>`).join(' ')||'单元起点'}</small>
- </section><div><section>
- <div class="row"><h2>已发布任务</h2><button onclick="archive()">历史任务</button></div>
- <h3>${a?'第 '+numLabel(a.id)+' 课 · ':''}${esc(s.title)}</h3>
- <div class="notice">${action}</div>
- <p>${a?a.check:checks[s.lesson??recommended()][1]}</p><button onclick="go('课堂')">进入本课验证　↗</button>
- </section><section><div class="row"><h2>学习证据</h2><button onclick="download()">导出记录</button></div>
- <p class="caution">只记录本机操作。求助、答对和建成广场都不能单独证明掌握。</p>
- ${a?'<p><b>听孩子讲</b>　'+a.evidence+'</p>':''}
- ${report()}</section></div></div>`
+const teacherSteps=['发布任务','完成情况','明日变式']
+function showTeacherStep(step){
+ teacherStep=step
+ unitTeacher()
+ $('#step'+step)?.focus()
 }
-function archiveActive(){
+function unitTeacher(){
+ const active=unitCard(),c=teacherStep===0?(UNIT[(previewId||s.day||1)-1]||UNIT[0]):active
+ const title=c?'第 '+numLabel(c.id)+' 课　'+esc(c.name):'广场快速演示'
+ main.className='desk teaching-desk'
+ main.innerHTML=`<div class="course-bar">
+  <h1>五年级数学 <span>多边形的面积与有趣的密铺</span></h1>
+  <div class="room-actions">${groupAction()}<button class="quiet" onclick="teacherMore()">更多 <span aria-hidden="true">•••</span></button></div>
+ </div>
+ <section class="lesson-sheet">
+  <div class="teacher-steps" role="group" aria-label="教学步骤">${teacherSteps.map((item,i)=>
+   `<button id="step${i}" aria-pressed="${teacherStep===i}" onclick="showTeacherStep(${i})"><span>0${i+1}</span>${item}</button>`).join('')}</div>
+  <div class="step-body">
+   ${teacherStep===1?classTabs():''}${teacherStep===0?lessonPublisher(c):teacherStep===1&&townViews[classView]&&townHome()?'<div id="townProcess">'+townViews[classView]()+'</div>':`<div class="lesson-heading"><h2>${title}</h2><button class="quiet" onclick="publishedTask()">查看原题</button></div>
+    ${teacherStep===1?visibleClass(s):verifyPanel(active)}`}
+  </div>
+ </section>`
+ scheduleReviews()
+}
+function lessonPublisher(c){
+ const active=c.id===s.day&&(s.assignedAt||s.dialogue?.turn||s.complete)
+ return `<div class="lesson-heading">
+ <label class="lesson-select"><select id="day" aria-label="选择课时" onchange="selectCard(+this.value)">
+ ${weeks.map((w,i)=>`<optgroup label="第 ${i+1} 周 · ${w}">${UNIT.slice(i*5,i*5+5).map(q=>`<option value="${q.id}" ${q.id===c.id?'selected':''}>第 ${numLabel(q.id)} 课　${q.name}</option>`).join('')}</optgroup>`).join('')}</select></label>
+ <div class="lesson-arrows"><button class="quiet" onclick="selectCard(${c.id-1})" ${c.id===1?'disabled':''}>‹ 上一课</button><button class="quiet" onclick="selectCard(${c.id+1})" ${c.id===UNIT.length?'disabled':''}>下一课 ›</button></div></div>
+ <div class="lesson-prompt"><div class="task-copy">
+ <small>${icon('place')}${esc(c.place)}</small>
+ <p>${esc(c.task)}</p>
+ <button class="quiet more-lesson" onclick="lessonNotes(${c.id})">查看备课提示　›</button>
+ </div><div class="lesson-figure">${unitDiagram(c.id)}</div></div>
+ ${dailyEditor(c)}
+ <div class="step-end">
+ <a class="quiet" href="#practice-${numLabel(c.id)}" target="_blank" rel="noopener" title="打开原题，不影响正式记录">临时试教 ↗</a>
+ <button id="publish-day" class="primary" onclick="publishDay(${c.id})">${groupReady()&&group.auth?'全班':''}${active?'重新发布':'发布'}第 ${numLabel(c.id)} 课 ${icon('arrow')}</button></div>`
+}
+function publishedTask(){
+ const c=unitCard()
+ if(!c)return pop('广场快速演示',figure(...sets[s.id],0))
+ pop(esc(c.name),'<p>'+esc(c.task)+'</p>'+unitDiagram(c.id)+(s.brief?'<p class="notice">'+esc(s.brief)+'</p>':''))
+}
+function teacherMore(){
+ pop('教学工具',`<button class="listbtn" onclick="archive()">历史任务 <span>›</span></button>
+ <button class="listbtn" onclick="materials()">上传教材 <span>内置资源 ›</span></button>
+ <button class="listbtn" onclick="unitMap()">单元知识图谱 <span>20 课 ›</span></button>
+ <button class="listbtn" onclick="download()">导出本机完整记录 <span>↓</span></button>
+ ${s.day&&Object.keys(classmates(s.day)).length?'<button class="listbtn" onclick="dlg.close();clearClass()">清空第 '+numLabel(s.day)+' 课导入的摘要 <span>›</span></button>':''}
+ <button class="listbtn" onclick="classicMode()">广场快速演示 <span>›</span></button>`)
+}
+function lessonNotes(id){
+ const c=UNIT[id-1]
+ pop('备课提示',`<small>${esc(c.source)}</small><h3>${esc(c.goal)}</h3>
+ <p>${esc(c.solution)}</p><p>如果孩子答 ${c.wrong} ${c.unit}，可能${esc(c.misconception)}可以先问「${esc(c.hint)}」</p>
+ <p class="notice">观察重点　${esc(c.evidence)}</p>
+ <details class="ulist"><summary>艾文怎样追问</summary><p>${openQuestion(c)}</p><p>${TEACH_PLANS[id-1][2]}</p><p>${TEACH_PLANS[id-1][3]}</p><p>${changedQuestion(c)}</p></details>
+ <details class="ulist"><summary>专家提示与挑战</summary><p>${esc(c.example)}</p>${challengeData(c).map(x=>'<p><b>'+x[0]+'</b>　'+x[1]+'<br>'+x[2]+'</p>').join('')}</details>
+ <p>小镇建设　${esc(c.project)}</p>`)
+}
+function hasTaskWork(){
+ return !!(s.complete||s.answered||s.logs.length||s.proof.length||s.note||s.dialogue?.pending.length||s.media?.length||s.tiles.length)
+}
+function archiveActive(approved=false){
  const {history,undo,...rest}=s
- if(s.logs.length||s.proof.length||s.note||s.media?.length||s.tiles.length){
-  if(!confirm('将当前任务的记录存入历史，切换学生和课堂任务？'))return false
+ if(hasTaskWork()){
+  if(!approved&&!confirm('把当前学习记录存入历史，再发布新任务？'))return false
   history.unshift({...rest,date:new Date().toLocaleDateString()})
  }
  return true
 }
 function classicMode(){
- if(s.day){
-  if(!archiveActive())return
-  s={...fresh(),still:s.still,history:s.history}
-  save()
- }
- classicTeacher=true;teacher()
+ squareDraft={id:s.day?0:s.draft,title:s.day?fresh().title:s.custom??s.title}
+ editSquare()
 }
 function newDay(c){
  return {...fresh(),day:c.id,title:c.name,responses:[],clues:[]}
 }
-function publishDay(id){
- if(!archiveActive())return
+// Recall only a completed, related lesson from this learner's local history.
+function recallLesson(rec=s){
+ const c=unitCard(rec)
+ if(!c)return null
+ const past=rec.history?.find(old=>old.complete&&c.pre.includes(old.day)&&old.dialogue?.turn)
+ if(!past)return null
+ const prior=unitCard(past)
+ return {past,title:prior.name,line:'上次你教我「'+prior.name+'」，今天还能用上吗？'}
+}
+function recallDiary(){
+ const memory=recallLesson()
+ if(!memory)return
+ pop('艾文记得的那堂课','<h3>'+esc(memory.title)+'</h3><p>'+esc(unitCard(memory.past).task)+'</p>'+speechReport(memory.past))
+}
+function publishDay(id,batch=null){
+ if(group.pupil)return
+ const draft=dailyDrafts.get(id)
+ if(hasCredential(draft?.text||''))return msg('请先从任务中移除密钥。')
+ if(!batch&&page==='教师'&&groupReady()&&group.auth)return publishClass(id,draft?.text||'')
+ if(!archiveActive(!!batch))return
  const c=UNIT[id-1],art=s.stage===4&&id!==19?{tiles:s.tiles,color:s.color,builtDate:s.builtDate,stage:4,count:true}:{}
- s={...newDay(c),...art,still:s.still,history:s.history}
+ s={...newDay(c),...art,still:s.still,history:s.history,learner:s.learner,
+    batch:batch?.id,brief:batch?.brief||draft?.text||'',briefSource:draft?.text?draft.source:'原课任务',assignedAt:teachingDay()}
+ dailyDrafts.delete(id)
  previewId=id
- roamReset();log('教师发布 · '+numLabel(id)+' '+c.name);go('学生');msg('已同步学生任务和课堂验证题')
+ roamReset();log('教师发布 · '+numLabel(id)+' '+c.name)
+ if(page==='教师'){teacherStep=1;classView='lesson';unitTeacher();msg(batch?'全班任务已发布，请从学生入口打开各自任务。':'任务已发布，学生可在小镇找到艾文。')}
+ else go('学生')
 }
-function unitLesson(){
+// Keep access to already submitted work saved by the previous version.
+function previousLesson(){
  const c=unitCard()
- main.innerHTML=`<div class="bar"><b>课堂独立验证　/　第 ${numLabel(c.id)} 课</b><div><button onclick="go('教师')">返回教师端</button> <button onclick="fullscreen()">全屏</button></div></div>
- <section class="project"><small>换个情境 · 先独立想，再讲给同学听</small><h1>${c.check}</h1>
- <form id="check"><input aria-label="课堂答案" type="number" step="any" required placeholder="填数"> ${c.measure}　<button class="primary">提交答案</button></form>
- <div id="result"></div><button id="reveal">教师揭晓</button></section>`
- $('#check').onsubmit=e=>{
-  e.preventDefault()
-  const value=e.target.elements[0].value,ok=Number(value)===c.result
-  s.proof.push({q:0,value,ok,time:new Date().toLocaleString()});save()
-  e.target.hidden=true;$('#result').innerText='已记录 '+value+' '+c.measure+'。说说你为什么这样算。'
- }
- $('#reveal').onclick=()=>{
-  $('#check').hidden=true;$('#reveal').hidden=true
-  $('#result').innerHTML='<h2>'+c.review+'</h2><button onclick="unitLesson()">再试一次</button>'
- }
-}
-function unitWork(){
- try{localStorage.setItem(inviteKey,'accepted')}catch{}
- const c=unitCard(),paving=s.day===19&&s.answered&&s.stage===3
- const help=s.clues?.length?'求助过也没关系。说说你借用了哪条提示，自己又是怎么检查的。':''
- const teaching=s.complete?'我收到你的讲解啦！还有个问题想请教你。':paving?'先做出双色的四格花纹，再教我怎么重复。':s.answered?c.simple:c.ask
- const art=s.day===19&&s.answered?tiles():unitDiagram(c.id)
- main.innerHTML=`<div class="bar"><button onclick="go('学生')">‹　回到小镇</button><b>第 ${numLabel(c.id)} 课　/　${c.place}</b><button onclick="challenge()">挑战屋　✦</button></div>
- <div class="cols unit-work"><section><small>第 ${c.week} 周 · ${weeks[c.week-1]}</small>
- <h2>${c.name}</h2><p class="utask">${c.task}</p>${art}
- ${!s.answered?`<form id="solve" class="actions"><input aria-label="我的答案" type="number" required step="any" placeholder="填数"> ${c.unit}　<button class="primary">给艾文看</button></form>`:
- paving?`<p>点亮左上角绿框里的四块砖，再点一次就能换色。横向、纵向都要重复这个图案。</p><div class="actions"><button onclick="undo()">撤销</button><button onclick="repeatTiles()">重复铺排</button><button class="primary" onclick="finish()">验收广场</button></div>`:
- `<div class="notice">✓　${c.id===11?'约 ':''}${c.answer} ${c.unit}　·　${s.complete?'已交讲解，试试挑战屋吧。':'结果对了！再讲讲为什么吧。'}</div>`}
- <div id="feedback" role="status"></div>
- ${s.complete?`<h3>给小镇的贡献</h3><p>${c.project}</p><button onclick="go('学生')">回小镇看看　→</button>`:''}</section>
- <section class="talk"><div class="alvin">${bot(s.complete)}<b>艾文</b></div><p>${teaching}</p>
- ${s.complete?`<button onclick="unitChallenge(0)">${c.why}</button><p>${esc(s.explanation||'你的图已经收好啦。')}</p><button onclick="diary()">成长日记</button>`:
- `<button onclick="unitExpert()">✦　求助专家</button> <button onclick="board()">✎　黑板</button> <label class="btn">照片<input type="file" accept="image/*" hidden onchange="photo(this)"></label>
- <textarea aria-label="我的讲解" id="words" placeholder="可以写一写、画一画，或拍下你的方法。" oninput="s.note=this.value;save()">${esc(s.note||'')}</textarea>
- <small id="usupport">${help}</small>
- <button class="usend" onclick="turnIn()">发送讲解给艾文</button>`}
- ${evidence()}</section></div>`
- if(!s.answered)$('#solve').onsubmit=e=>{
-   e.preventDefault()
-   const value=Number(e.target.elements[0].value)
-   ;(s.responses??=[]).push(value)
-   log('家庭作答 · '+value+' '+c.unit+(value===c.answer?' · 数值正确':' · 再试'))
-   if(value!==c.answer){
-    feedback((value===c.wrong?'一起检查一下。':'再想一想。')+c.hint)
-    e.target.elements[0].select();return
-   }
-   s.answered=true
-   if(c.id===19){s.count=true;s.stage=3}
-   draw()
- }
-}
-function turnIn(){
- if(!s.answered)return msg('讲解已存为草稿，先把答案给艾文看吧。')
- if(s.day===19&&s.stage!==4)return msg('先把广场铺好，再一起讲给艾文。')
- const note=s.note?.trim()
- if(!note&&!s.media?.length)return msg('写一下理由，或者用黑板、照片教艾文。')
- s.complete=true;s.explanation=note||'';s.note=''
- log('讲解 · '+(note||'请看提交的图示'))
- draw();msg('艾文收到啦！')
+ main.innerHTML=`<div class="bar"><button onclick="go('学生')">‹　回小镇</button><button onclick="challenge()">挑战屋</button></div>
+ <section><small>已提交的讲解</small><h2>${c.name}</h2><p>${c.task}</p>${c.id===19?tiles():unitDiagram(c.id)}<p>${esc(s.explanation||'')}</p>${evidence()}
+ <button onclick="diary()">成长日记</button> <button class="primary" onclick="publishDay(${c.id})">再教一遍</button></section>`
 }
 function validateMosaic(){
  const first=[0,1,6,7].map(i=>s.tiles[i])
@@ -140,18 +140,7 @@ function validateMosaic(){
   return feedback('砖都铺上了，花纹还没对齐。检查前四格，再试试重复铺排。')
  s.builtDate=new Date().toDateString();s.undo=[];s.stage=4
  log('验收 · 36 块覆盖，2 × 2 双色图案重复 9 次。配色 '+(s.color+1)+' · 样片 '+first.join(''))
- draw();msg('广场铺好啦！讲讲你的铺法吧。')
-}
-function unitExpert(){
- const c=unitCard(),names=['一点提示','同类例子','完整示范']
- pop('专家小屋','<p>可以求助。看完试着换一种说法教艾文。</p>'+names.map((name,i)=>`<button onclick="showClue(${i})">${name}</button> `).join('')+'<p id="tip"></p>')
- window.showClue=i=>{
-  const detail=[c.hint,c.example,c.solution][i]
-  ;(s.clues??=[]).push(i)
-  log('求助专家 · '+names[i]+' · '+detail)
-  $('#tip').innerText=detail
-  if($('#usupport'))$('#usupport').innerText='可以说说你用了哪条提示，又是怎么检查的。'
- }
+ finishTalk();draw();msg('广场铺好啦！回小镇看看你的作品吧。')
 }
 function challengeData(c){
  return [['十万个为什么',c.why,c.reasoning],['小小艾文',c.simple,c.evidence],['艾文出错啦','我算出 '+c.wrong+' '+c.unit+'。你能找到问题吗？',c.misconception+c.solution]]
@@ -161,14 +150,40 @@ function unitChallenges(){
 }
 function unitChallenge(i){
  const c=unitCard(),[name,q,solution]=challengeData(c)[i]
- pop(name,`<details><summary>回顾原题</summary><p>${c.task}</p>${unitDiagram(c.id)}</details><p>${q}</p><textarea id="explain" placeholder="用自己的话讲给我听"></textarea><button id="teachMore">讲完，看看参考</button><div id="answer"></div>`)
- $('#teachMore').onclick=()=>{
-  const answer=$('#explain').value.trim()
-  if(!answer)return msg('先写下你的解释。')
-  if(!s.practice.includes(i))s.practice.push(i)
-  log('挑战 · '+name+' · '+answer)
-  $('#teachMore').disabled=true
-  $('#answer').innerText=(i===1?'检查一下　':'参考思路　')+solution
+ const owner=s
+ pop(name,`<details><summary>回顾原题</summary><p>${esc(c.task)}</p>${unitDiagram(c.id)}</details><p>${esc(q)}</p>
+ <div id="challengeChat" aria-live="polite"></div><textarea id="explain" maxlength="600" aria-label="挑战讲解" placeholder="用自己的话讲给我听"></textarea>
+ <button class="primary" id="teachMore">讲给艾文听</button><div id="answer"></div>`)
+ const box=$('#explain'),btn=$('#teachMore'),chat=$('#challengeChat'),out=$('#answer')
+ const rounds=s.challenges??=[]
+ let turn=rounds.findLast(t=>t.i===i&&!t.reply)
+ const controller=new AbortController()
+ dlg.addEventListener('close',()=>controller.abort(),{once:true})
+ function follow(){
+  chat.innerHTML='<p>我说　'+esc(turn.first)+'</p><p class="notice">艾文 · '+(turn.ai?'DeepSeek':'本机追问')+'　'+esc(turn.ask)+'</p>'
+  btn.innerText='补充后看参考';btn.disabled=box.disabled=false;box.value='';box.focus()
+ }
+ if(turn)follow()
+ btn.onclick=async()=>{
+  const text=box.value.trim()
+  if(!text||hasCredential(text)){out.innerText='请写一句自己的数学想法。';return}
+  out.innerText=''
+  if(turn){
+   turn.reply=text
+   if(!s.practice.includes(i))s.practice.push(i)
+   log('挑战 · '+name+' · 补充讲解')
+   btn.hidden=box.hidden=true
+   out.innerText='我的补充　'+text+'\n\n'+(i===1?'检查一下　':'参考思路　')+solution
+   return
+  }
+  btn.disabled=box.disabled=true;btn.innerText='艾文在想…'
+  const response=liveModel.enabled?await modelCall({role:'alvin',goal:'detail',lesson:c.id,
+   history:[{role:'alvin',text:name+'。'+q},{role:'kid',text}]},controller):null
+  if(!btn.isConnected||!dlg.open||owner!==s||controller.signal.aborted)return
+  const ai=response?.kind==='ask'
+  const base=[TEACH_PLANS[c.id-1][3],'我还不懂，你能用身边的东西摆给我看，讲清第一步吗？',c.hint+' 我算错的是哪一步？'][i]
+  turn={i,first:text,ask:ai?response.text:'你说“'+text.slice(0,22)+'”。'+base,ai}
+  rounds.push(turn);log('挑战 · '+name+' · 首次讲解');follow()
  }
 }
 function unitBook(){
@@ -177,4 +192,3 @@ function unitBook(){
  <h3>回忆一下</h3><p>${c.pre.map(id=>UNIT[id-1].goal).join('。')||'每格有多大？数过的地方别重复数。'}</p>
  <h3>小镇建设清单</h3>${weeks.map((w,i)=>'<p>第 '+(i+1)+' 周 · '+w+'　'+new Set([s,...s.history].filter(r=>r.complete&&unitCard(r)?.week===i+1).map(r=>r.day)).size+' / 5 次讲解</p>').join('')}`)
 }
-

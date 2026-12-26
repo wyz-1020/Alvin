@@ -1,54 +1,86 @@
-const $=q=>document.querySelector(q),main=$('main'),dlg=$('dialog'),key='alvin-town-v1'
+const connectedStudent=typeof group!=='undefined'&&group.pupil
+const $=q=>document.querySelector(q),main=$('main'),dlg=$('dialog'),key=connectedStudent?'alvin-seat-v1-'+(group.seat?.[2]||'invalid'):'alvin-town-v1'
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sets=[[12,6,7.5],[24,12,15],[36,18,22.5]]
 const palette=[['#1b9f97','#ffe387'],['#fe875e','#ffecba'],['#7286cf','#e1dafb']]
 const fresh=()=>({id:0,draft:0,title:'帮艾文测量广场',stage:0,logs:[],color:0,tiles:[],proof:[],wrong:{},practice:[],history:[]})
-function valid(v){return validateDay(v)&&v.history.every(validateDay)&&typeof v.title==='string' && v.logs.every(x=>typeof x==='string')&&v.tiles.every(x=>[0,1,null].includes(x))&&v.proof.every(x=>x&&Number.isInteger(x.q)&&x.q>=0&&x.q<5)&&v.history.every(x=>x&&Array.isArray(x.logs))&&(!v.media||Array.isArray(v.media)&&v.media.every(x=>x&&/^data:image\/(?:png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(x.url)))&&(!v.lesson||v.lesson>=0&&v.lesson<5)}
-let s=newDay(UNIT[0]),page='学生',screen='home',timer,localOK=true
-try{s=JSON.parse(localStorage.getItem(key))||s}catch{localOK=false}
+function valid(v){return validateDay(v)&&validSpeech(v)&&v.history.every(r=>validateDay(r)&&validSpeech(r))&&typeof v.title==='string' && v.logs.every(x=>typeof x==='string')&&v.tiles.every(x=>[0,1,null].includes(x))&&v.proof.every(x=>x&&Number.isInteger(x.q)&&x.q>=0&&x.q<5)&&v.history.every(x=>x&&Array.isArray(x.logs))&&(!v.media||Array.isArray(v.media)&&v.media.every(x=>x&&/^data:image\/(?:png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(x.url)))&&(!v.lesson||v.lesson>=0&&v.lesson<5)}
+// A teacher can rehearse any lesson in a separate tab without touching the student's record.
+const rehearsal=!connectedStudent&&UNIT.find(c=>location.hash==='#practice-'+numLabel(c.id))
+let s=newDay(rehearsal||UNIT[0]),page='学生',screen=rehearsal?'work':'home',timer,localOK=true
 const inviteKey=key+'-invitation-1'
-try{if(localStorage.getItem(inviteKey)!=='accepted')screen='invite'}catch{screen='invite'}
+// 有本机服务或线上服务时，小镇就是学生端，这个页面只当教师端用
+const teacherOnly=!connectedStudent&&!rehearsal&&!!document.querySelector('meta[name="alvin-teacher"]')
+if(rehearsal){
+ document.title='临时试教 · Elvin小镇'
+ $('header').insertAdjacentHTML('beforebegin','<aside class="rehearsal">临时试教 · 不计入学习记录，刷新后清空</aside>')
+}else{
+ try{s=JSON.parse(localStorage.getItem(key))||s}catch{localOK=false}
+ try{if(localStorage.getItem(inviteKey)!=='accepted')screen='invite'}catch{screen='invite'}
+}
+function rememberInvite(){
+ if(!rehearsal)try{localStorage.setItem(inviteKey,'accepted')}catch{}
+}
 function openInvitation(){
  go('学生','invite')
 }
 function acceptInvite(){
- try{localStorage.setItem(inviteKey,'accepted')}catch{}
+ rememberInvite()
  roamReset()
  go('学生')
 }
 function resetDemo(){
- if(!confirm('清空本机演示数据并返回欢迎页？'))return
- s=newDay(UNIT[0]);previewId=0;classicTeacher=false
- try{localStorage.removeItem(inviteKey)}catch{}
- openInvitation()
+ if(rehearsal){location.reload();return}
+ if(!confirm('清空本机个人记录和备课草稿'+(teacherOnly?'':'并返回欢迎页')+'？已导入的班级摘要保留，可在相应课次单独清空。'))return
+ dailyDrafts.clear()
+ s=newDay(UNIT[0]);previewId=0;teacherStep=0
+ try{localStorage.removeItem(inviteKey);localStorage.setItem(key,JSON.stringify(s))}catch{}
+ teacherOnly?go('教师'):openInvitation()
 }
-function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{localOK=false;msg('存储不可用，请导出本次记录')}}
+function save(){if(rehearsal)return;if(connectedStudent)pupilChanged();try{localStorage.setItem(key,JSON.stringify(s))}catch{localOK=false;msg('存储不可用，请导出本次记录')}}
 function msg(t){$('#toast').innerText=t;clearTimeout(timer);timer=setTimeout(()=>$('#toast').innerText='',3100)}
 function log(t){s.logs.push(new Date().toTimeString().slice(0,5)+'　'+t);save()}
-function pop(title,body){dlg.innerHTML='<button class="close" onclick="dlg.close()">×</button><h2>'+title+'</h2>'+body;dlg.showModal()}
-function go(p,view='home'){dlg.close();window.scrollTo(0,0);page=p;screen=view;draw()}
+function pop(title,body,keepMic=false){endVoice('',keepMic);dlg.innerHTML='<button class="close" onclick="dlg.close()">×</button><h2>'+title+'</h2>'+body;dlg.showModal()}
+function enterDesk(){
+ try{sessionStorage.setItem('alvin-in','1')}catch{} // 从教师端去小镇，不再过封面
+ previewId=s.day||1
+ teacherStep=s.assignedAt||s.complete||s.dialogue?.turn||s.clues?.length||s.proof?.length?1:0
+ townArrive()
+}
+function go(p,view='home'){
+ if(p!=='学生'&&(p!=='教师'||connectedStudent))return
+ if(p==='学生'&&teacherOnly){location.href=townBase();return}
+ if(p==='教师'&&page!=='教师')enterDesk()
+ endVoice()
+ cancelModel()
+ dlg.close();clearTimeout(timer);$('#toast').textContent=''
+ window.scrollTo(0,0);page=p;screen=view;draw()
+}
 function draw(){
 if(screen==='invite'){invitation();return}
 document.body.classList.remove('welcoming')
 save()
-$('header').innerHTML=`<div class="logo" onclick="go('学生')"><span class="brandIcon"><img src="assets/alvin.png" alt=""></span> Alvin <span>艾文</span></div><nav>${['学生','课堂','教师'].map((p,i)=>`<button class="${page===p?'active':''}" onclick="go('${p}')"><svg viewBox="0 0 24 24"><path d="${['M2 9L12 4 22 9 12 14Z M6 12v5q6 5 12 0v-5M22 9v7','M3 4h18v13H3zM12 17v4M8 21h8M7 9h8','M4 21V5h4V2h8v3h4v16ZM8 5v2h8V5M8 12h8M8 16h5'][i]}"/></svg>${p}${i===1?'':'端'}</button>`).join('')}</nav><div class="tools"><small>●　${localOK?'离线演示':'会话模式'}</small><button onclick="options()" aria-label="演示设置">•••</button></div>`
+$('header').innerHTML=`<div class="logo" onclick="go('学生')"><span class="brandIcon"><img src="assets/alvin.png" alt=""></span> <b class="brandName">Elvin</b></div><nav>${['学生','教师'].map((p,i)=>`<button class="${page===p?'active':''}" onclick="go('${p}')"><svg viewBox="0 0 24 24"><path d="${['M2 9L12 4 22 9 12 14Z M6 12v5q6 5 12 0v-5M22 9v7','M4 21V5h4V2h8v3h4v16ZM8 5v2h8V5M8 12h8M8 16h5'][i]}"/></svg>${p}端</button>`).join('')}${townHome()?`<a href="${esc(townHome())}">小镇</a>`:''}</nav><div class="tools">${modelButton()}${localOK?'':'<small>会话模式</small>'}<button onclick="options()" aria-label="演示设置">•••</button></div>`
 main.className=page==='学生'&&screen==='home'?'home':'desk'
-if(page==='教师')teacher();else if(page==='课堂')lesson();else if(screen==='home')home();else work()
+if(connectedStudent)$('header').innerHTML='<div class="logo" onclick="go(\'学生\')">Elvin</div><button class="seat-status" onclick="pupilStatus()"><b>'+esc(group.name)+'</b> <span id="syncStatus">'+esc(group.status)+'</span></button><div class="tools"><button onclick="diary()" aria-label="成长日记">'+icon('book')+'</button></div>'
+if(page==='教师')unitTeacher();else if(screen==='home')home();else work()
 }
-function options(){pop('演示设置',`<p>当前使用本地题库和预设对话。仅记录这台设备上的操作，不连接云端。</p><button class="listbtn" onclick="openInvitation()">重看艾文的邀请信 <span>›</span></button><button onclick="download()">导出记录</button> <label class="btn">导入记录<input hidden type="file" accept=".json" onchange="restore(this)"></label><hr><button onclick="resetDemo()">重置演示</button>`)}
-function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='Alvin.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
-async function restore(el){try{let v=JSON.parse(await el.files[0].text());if(!sets[v.id]||!Number.isInteger(v.id)||!Number.isInteger(v.draft)||!sets[v.draft]||!Number.isInteger(v.stage)||v.stage<0||v.stage>4||!Number.isInteger(v.color)||!palette[v.color]||!['logs','tiles','proof','practice','history'].every(k=>Array.isArray(v[k]))||!v.wrong||!valid(v)||[v.cut,v.rotation,v.lesson].some(x=>x!=null&&!Number.isInteger(x)))throw Error();if(confirm('替换本机记录？')){s=v;previewId=0;classicTeacher=false;go('学生')}}catch{msg('无法读取记录')}}
+function options(){pop('演示设置',`<button class="listbtn" onclick="modelPanel()">对话设置 <span>${liveModel.enabled?'DeepSeek 已连接':'连接 DeepSeek'} ›</span></button>
+${canRecord||BrowserMic?`<button class="listbtn" onclick="voiceSettings()">听写方式 <span>${talkVoice.engine==='windows'?'本机听写':talkVoice.engine==='browser'?'浏览器听写':'未选择'} ›</span></button>`:''}
+<p>本机学习记录可随时导出。录音和图片仅用于回看。</p>${teacherOnly?'':'<button class="listbtn" onclick="openInvitation()">重看艾文的邀请信 <span>›</span></button>'}<button onclick="download()">导出记录</button> <label class="btn">导入记录<input hidden type="file" accept=".json" onchange="restore(this)"></label><hr><button onclick="resetDemo()">重置演示</button>`)}
+function download(){downloadData({...s,learner:learnerId(),trial:!!rehearsal},'Elvin.json')}
+async function restore(el){try{let v=JSON.parse(await el.files[0].text());if(!!v.trial!==!!rehearsal)return msg('试教与正式记录分开，请选择对应的文件。');if(!sets[v.id]||!Number.isInteger(v.id)||!Number.isInteger(v.draft)||!sets[v.draft]||!Number.isInteger(v.stage)||v.stage<0||v.stage>4||!Number.isInteger(v.color)||!palette[v.color]||!['logs','tiles','proof','practice','history'].every(k=>Array.isArray(v[k]))||!v.wrong||!valid(v)||[v.cut,v.rotation,v.lesson].some(x=>x!=null&&!Number.isInteger(x)))throw Error();if(confirm('替换本机记录？')){s=v;previewId=0;teacherStep=0;go('学生')}}catch{msg('无法读取记录')}}
 const phases=['找出对应的高','剪拼图形','计算面积','密铺广场','广场已建成']
 function home(){
 let done=s.stage===4
 main.innerHTML=town(done)+`
-<div class="name"><div class="sun">${icon('sun')}</div><div><b>艾文小镇</b><small>五年级数学 · 多边形的面积</small></div></div>
+<div class="name"><div class="sun">${icon('sun')}</div><div><b>Elvin小镇</b><small>五年级数学 · 多边形的面积</small></div></div>
 <div class="shortcuts"><button onclick="book()">${icon('book')}知识手册</button><button onclick="challenge()">${icon('star')}挑战屋</button><button onclick="diary()">${icon('time')}成长日记</button></div>
 <button class="motion" onclick="motionToggle()">${s.still?'▷　开启动画':'Ⅱ　暂停动画'}</button>`
 mountAlvin(done)
 }
 function book(){if(s.day)return unitBook();pop('知识手册',`<h3>第六单元 · 多边形的面积</h3><p>教材 72–74 页　底与高</p>从对边向底作垂线。沿高剪拼，长方形的长对应底，宽对应高。平行四边形面积 = 底 × 高。<hr><p>教材 75–76 页　土地面积</p>1 公顷 = 10,000 平方米<br>1 平方千米 = 100 公顷<hr><p>自编拓展 · 有趣的密铺</p>铺满平面时不能重叠，也不能留缝。面积相同还要检查边界。<br><br><button onclick="quiz(3)">试试单位换算</button>`)}
-function diary(){if(s.day)return pop('成长日记','<h3>'+esc(s.title)+'</h3><p>'+(s.complete?'已提交讲解':'还在学习中')+' · 挑战 '+s.practice.length+' 项</p>'+records(s.logs)+evidence());pop('成长日记',`<p>${s.stage===4?'我们一起用 36 块地砖铺满了广场！':'下一步 · '+phases[s.stage]}</p>${records(s.logs)}${evidence()}<hr>挑战已完成 ${s.practice.length} 项`)}
+function diary(){if(s.dialogue)return tutorDiary();if(s.day)return pop('成长日记','<h3>'+esc(s.title)+'</h3><p>'+(s.complete?'已提交讲解':'还在学习中')+' · 挑战 '+s.practice.length+' 项</p>'+records(s.logs)+evidence());pop('成长日记',`<p>${s.stage===4?'我们一起用 36 块地砖铺满了广场！':'下一步 · '+phases[s.stage]}</p>${records(s.logs)}${evidence()}<hr>挑战已完成 ${s.practice.length} 项`)}
 function records(arr){return arr.length?arr.map(x=>'<p class="line">'+esc(x)+'</p>').join(''):'<p>还没有操作记录</p>'}
 function figure(b,h,l,mode){
 return `<svg class="geo" viewBox="0 0 520 290"><defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" stroke="#d5e5e5" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/>
@@ -58,7 +90,8 @@ ${mode===0?'<path d="M28 225L148 65" stroke="#e1793b" stroke-width="5"/>':''}
 <path d="M148 65V225" stroke="#067374" stroke-dasharray="6 5"/><path d="M148 210h15v15" fill="none" stroke="#067374"/></g>
 <g font-size="18" font-weight="bold" fill="#164254"><text x="174" y="264">底 ${b} 米</text><text x="165" y="154">${mode===0?'B　':''}${h} 米</text>${mode===2?'':`<text x="26" y="119" fill="#af5220">${mode===0?'A ':''}${l} 米</text>`}</g></svg>`}
 function work(){
-if(s.day)return unitWork()
+if(s.day&&s.complete&&!s.dialogue)return previousLesson()
+if(s.day||s.dialogue||s.stage===0)return teachScreen()
 let [b,h,l]=sets[s.id],k=s.stage
 main.innerHTML=`<div class="bar"><button onclick="go('学生')">‹　返回小镇</button><b>梦想广场　 /　 ${phases[k]}</b><button onclick="diary()">成长日记</button></div>
 <div class="cols"><section><small>数学实验台</small><h2>${['哪条线段是这条底边上的高？','把平行四边形拼成长方形','算一算广场的面积','设计你的地砖图案','梦想广场 · 我的作品'][k]}</h2>
@@ -99,6 +132,7 @@ function repeatTiles(){if([0,1,6,7].some(i=>s.tiles[i]==null))return feedback('�
  snapshot();s.tiles=Array.from({length:36},(_,i)=>s.tiles[i%2+(Math.floor(i/6)%2)*6]);log('把 2 × 2 的图案重复铺成 6 行');draw()}
 function finish(){if(s.tiles.filter(x=>x!=null).length!==36)return feedback('还有空隙，请检查每一行。')
  if(s.day===19)return validateMosaic()
+ if(s.dialogue){s.builtDate=new Date().toDateString();s.stage=4;s.undo=[];finishTalk();draw();return}
  log('验收通过 · 36 块地砖覆盖广场');s.builtDate=new Date().toDateString();s.undo=[];advance(4)
  pop('梦想广场建成啦！','<div class="celebrate">'+bot(true)+'</div><p>你教会我用底和高算面积，还帮我把地砖铺满了。快去看看你的设计吧！</p><button class="primary" onclick="go(\'学生\')">回到小镇</button>')}
 function evidence(record=s){
@@ -155,65 +189,52 @@ const checks=[
  ['地砖铺排','长 10 米、宽 4 米的长方形走道，用 2 米 × 1 米的长方形地砖平铺，需要多少块？','20','每行排 5 块，排 4 行，共 20 块。','检查数量计算，再请孩子画出实际铺法。'],
  ['面积单位','0.03 平方千米相当于多少公顷？','3','1 平方千米等于 100 公顷，0.03 × 100 = 3。','检查面积单位换算。'],
  ['迁移应用','两块平行四边形花圃的底都是 10 米，高都是 6 米，倾斜程度不同。它们的面积相差多少平方米？','0','两块地都是 60 平方米。同底等高，面积相等。','换个情境，检查能否独立应用同底等高的规律。']]
-function recommended(){return s.wrong.height?0:s.wrong.area?1:s.wrong.tile?2:s.wrong.unit?3:s.stage===4?4:0}
+function recommendedSquare(){return s.wrong.height?0:s.wrong.area?1:s.wrong.tile?2:s.wrong.unit?3:s.stage===4?4:0}
 function report(rec=s){
  const proof=rec.proof||[],last=proof.at(-1)
- return `<h3>家庭任务 · ${unitCard(rec)?unitCard(rec).name+' · '+(rec.complete?'已提交讲解':rec.answered?'待讲解':'待作答'):phases[rec.stage]||'已归档'}</h3><div class="stats">${[['求助专家',rec.logs.filter(x=>x.includes('求助专家 ·')).length],['讲解与作品',rec.logs.filter(x=>/讲解 ·|提交黑板|提交照片/.test(x)).length],['挑战记录',rec.practice?.length||0]].map(([k,v])=>`<div><small>${k}</small><strong>${v}</strong></div>`).join('')}</div>
- <h3>课堂验证 · ${!last?'尚未验证':last.ok?'本次作答正确':'需要复讲'}</h3>
- ${proof.map(x=>`<p class="line">${esc(x.time)}　${esc(unitCard(rec)?.check||checks[x.q]?.[0])}　作答 ${esc(x.value)}　${x.ok?'✓ 正确':'待复习'}</p>`).join('')}
- <details open><summary>过程回放 · ${rec.logs.length} 条</summary><div class="logs">${records(rec.logs)}</div></details>${evidence(rec)}`
+ return `<h3>家庭任务 · ${rec.dialogue?esc(rec.title):unitCard(rec)?unitCard(rec).name+' · '+(rec.complete?'已提交讲解':rec.answered?'待讲解':'待作答'):phases[rec.stage]||'已归档'}</h3><div class="stats">${[['求助专家',rec.logs.filter(x=>x.includes('求助专家 ·')).length],['讲解与作品',rec.logs.filter(x=>/讲解 ·|提交黑板|提交照片/.test(x)).length],['挑战记录',rec.practice?.length||0]].map(([k,v])=>`<div><small>${k}</small><strong>${v}</strong></div>`).join('')}</div>
+ ${last?'<h3>以往的课堂作答</h3>':''}
+ ${proof.map(x=>proofLine(rec,x)).join('')}
+   ${rec.dialogue?speechReport(rec):challengeReport(rec)}
+ ${!rec.dialogue&&rec.explanation?'<p class="notice">孩子的讲解　'+esc(rec.explanation)+'</p>':''}
+ <details ${rec.dialogue?'':'open'}><summary>过程回放 · ${rec.logs.length} 条</summary><div class="logs">${records(rec.logs)}</div></details>${evidence(rec)}`
 }
-function teacher(){
- if(s.day||!classicTeacher)return unitTeacher()
- const [b,h,l]=sets[s.draft],q=checks[s.lesson??recommended()]
- main.innerHTML=`<div class="bar"><div><small>五年级上册　/　第六单元</small><h1>多边形的面积</h1></div><div><button onclick="classicTeacher=false;teacher()">单元备课 · 20 课</button> <button onclick="materials()">↑　上传教材</button></div></div>
- <div class="cols staff"><div><section><div class="row"><h2>今日教学任务</h2><button onclick="changeTask()">换一组</button></div>
- <p>课时 01　平行四边形的面积　·　教材 72–74 页</p>
- <input aria-label="任务名称" class="title" maxlength="14" value="${esc(s.custom??s.title)}" oninput="s.custom=this.value;save()">
- <div class="taskpreview">${figure(b,h,l,0)}<p>艾文把斜边当作高，算出 ${b*l} 平方米。请孩子指出问题，剪拼并重新计算。</p></div>
- <p>正确面积　${b} × ${h} = <b>${b*h} 平方米</b></p><p>拓展　用 36 块底 ${b/6} 米、高 ${h/6} 米的砖铺满广场。</p>
- <button class="primary" onclick="publish()">发布任务　→</button> <button onclick="materials()">课时资源</button></section>
- <section><div class="row"><small>次日课堂 · 本机规则推荐</small><button onclick="switchCheck()">换一道</button></div><h2>${q[0]}</h2><p>${q[1]}</p><p>${s.lesson!=null?'教师已选题。':Object.keys(s.wrong).length?'本次任务出现过相关错误。':s.stage===4?'任务已完成，建议进行迁移验证。':'记录不足，先做基础验证。'}${q[4]}</p><button onclick="go('课堂')">进入课堂　↗</button></section></div>
- <section><div class="row"><h2>学习证据</h2><button onclick="archive()">历史任务</button></div><p class="notice">本机学生 · ${esc(s.title)}。家庭记录只反映本机操作，未记录到求助也不能证明独立完成。</p>
- ${report()}<button class="listbtn" onclick="classExample()">模拟班级报告 <span>示例数据 ›</span></button></section></div>`
+let squareDraft
+function editSquare(){
+ const [b,h,l]=sets[squareDraft.id]
+ pop('广场快速演示',`<label>任务名称<input class="title" maxlength="14" value="${esc(squareDraft.title)}" oninput="squareDraft.title=this.value"></label>
+ <div class="taskpreview">${figure(b,h,l,0)}<p>请孩子用剪拼解释，为什么不能直接用斜边求面积。</p></div>
+ <p>正确面积　${b} × ${h} = <b>${b*h} 平方米</b></p>
+ <button onclick="changeTask()">换一组</button> <button class="primary" onclick="publish()">发布演示</button>`)
 }
 function materials(){pop('教材与课时资源','<p>离线版已预置五年级数学上册第六单元片段，保留上传入口，暂不解析新教材。</p><h3>教材 72–74 页 · 平行四边形的面积</h3>认识地块、选底和高、剪拼推导。<h3>教材 75–76 页 · 土地面积</h3>农田测算站提供公顷和平方千米换算练习。<h3>自编资源 · 课次 06–20</h3>三角形、梯形、组合图形、不规则面积估算、有趣的密铺和广场项目。<p>课次 01–05 根据所给片段改编。20 次任务按四周试排，可自由选择发布顺序。</p>')}
 function archive(){pop('历史任务',s.history.length?s.history.map((r,i)=>`<button class="listbtn" onclick="old(${i})">${esc(r.title)} <span>${esc(r.date)} ›</span></button>`).join(''):'<p>重新发布任务时，这次的记录会保存在这里。</p>')}
-function old(i){pop('任务回放',report(s.history[i]))}
-function changeTask(){s.draft=(s.draft+1)%sets.length;draw()}
+function old(i){
+ const r=s.history[i]
+ if(r)pop('任务回放',(r.brief?'<p>今日委托　'+esc(r.brief)+'</p>':'')+report(r)+(r.teacherNote?'<p>教师复核　'+esc(r.teacherNote)+'</p>':''))
+}
+function changeTask(){squareDraft.id=(squareDraft.id+1)%sets.length;editSquare()}
 function publish(){
- const title=(s.custom??s.title).trim()
+ const title=squareDraft.title.trim(),id=squareDraft.id
  if(!title)return msg('请填写任务名称')
- const history=s.history
- if(s.logs.length||s.proof.length||s.stage){if(!confirm('归档当前任务的记录，发布一份新任务？'))return
- const {history:unused,undo,...rest}=s;history.unshift({...rest,date:new Date().toLocaleDateString()})}
- roamReset();s={...fresh(),still:s.still,title,id:s.draft,draft:s.draft,history}
- log('教师发布 · '+title);go('学生');msg('已发布，学生端已同步')
+ if(!archiveActive())return
+ roamReset();s={...fresh(),still:s.still,title,id,draft:id,history:s.history,learner:s.learner}
+ log('教师发布 · '+title);go(teacherOnly?'教师':'学生');msg('已发布，学生端已同步')
 }
-function classExample(){pop('班级报告 · 模拟数据','<p>模拟班级 30 人，以下数字与本机学习记录分开。</p>'+[['混淆斜边与高',12],['面积计算错误',7],['单位换算困难',4]].map(([label,n])=>`<p>${label}　${n} 人</p><progress value="${n}" max="30"></progress>`).join('')+'<p>最常见的问题是把斜边当高，建议投屏一题，先让学生指出垂直关系。</p><button onclick="s.lesson=0;go(\'课堂\')">使用这道验证题</button>')}
-function switchCheck(){s.lesson=((s.lesson??recommended())+1)%checks.length;draw()}
-function lesson(){
- if(s.day)return unitLesson()
- const idx=s.lesson??recommended(),q=checks[idx]
- main.innerHTML=`<div class="bar"><b>课堂独立验证　/　五年级数学</b><div><button onclick="switchCheck()">换一道</button> <button onclick="fullscreen()">全屏投映</button></div></div>
- <section class="project"><small>第六单元　·　${q[0]}</small><h1>${q[1]}</h1>
- ${idx===0?figure(8,4,5,0).replaceAll(' 米',' 厘米'):''}
- <form id="check"><input aria-label="课堂答案" type="number" step="any" required placeholder="填写数字"> <button class="primary">提交作答</button></form>
- <div id="result"></div><button id="reveal">教师揭晓</button></section>`
- const reveal=()=>{$('#result').innerHTML='<h2>'+q[3]+'</h2><p>'+q[4]+'</p>';$('#reveal').hidden=true;$('#check').hidden=true}
- $('#reveal').onclick=reveal
- $('#check').onsubmit=e=>{
-   e.preventDefault();const value=e.target.elements[0].value,ok=Number(value)===Number(q[2])
-   s.proof.push({q:idx,value,ok,time:new Date().toLocaleTimeString()});save()
-   e.target.hidden=true;$('#result').innerText='已记录本次作答，等待老师揭晓。'
- }
+if(teacherOnly){enterDesk();page='教师';screen='home'}
+if(!connectedStudent)draw()
+if(typeof startGroup==='function')startGroup()
+if(!connectedStudent&&/^#(town|skill|report)(=|$)/.test(location.hash))openTown(location.hash)
+else if(!connectedStudent&&location.hash==='#lessons'){history.replaceState(null,'',location.pathname);go('学生')}
+if(liveModel.enabled&&location.hash==='#connected'){
+ history.replaceState(null,'',location.pathname+(teacherOnly?'#town':''))
+ if(townViews[deskBefore()])openTown('#'+deskBefore())
+ msg('DeepSeek 已通过测试，艾文和专家可以对话了。')
 }
-async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{msg('可按 F11 进入浏览器全屏')}}
-draw()
 
 function invitation(){
  document.body.classList.add('welcoming')
- $('header').innerHTML=`<div class="welcome-brand">Alvin <b>艾文小镇</b></div><button class="teacher-link" onclick="go('教师')">教师入口 ${icon('arrow')}</button>`
+ $('header').innerHTML=`<div class="welcome-brand">Elvin小镇</div><div class="welcome-controls">${modelTag?modelButton():''}${townHome()?`<a class="town-link" href="${esc(townHome())}">去小镇</a>`:''}<button class="teacher-link" onclick="go('教师')">教师入口 ${icon('arrow')}</button></div>`
  main.className='welcome'
  const clouds=`<svg class="cloud-bank" viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true">
  <path fill="#eefbfd" d="M0 15Q90-7 154 79Q253 26 336 143Q430 61 505 135Q613-11 780 116Q872 51 974 149Q1134 57 1215 127Q1326 9 1442 104Q1480 18 1600 20V260H0Z"/>

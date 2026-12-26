@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>连接 DeepSeek · Elvin小镇</title>
+<style>
+*{box-sizing:border-box}body{min-height:100dvh;margin:0;display:grid;place-items:center;color:#193f3b;background:radial-gradient(circle at 70% 15%,#fff5cf,transparent 46%),#e8f6f1;font:16px/1.75 "Microsoft YaHei",sans-serif}
+main{margin:18px;padding:clamp(22px,5vw,44px);max-width:550px;background:#fff;border:1px solid #cde4da;border-radius:27px;box-shadow:0 7px 0 #d1e7de,0 15px 40px #385e5111}
+b{color:#067765}small,.env{font-size:14px;color:#456760}h1{font-size:27px;margin:10px 0 0}p{margin:10px 0 16px}
+label{display:block;font-weight:700;margin:15px 0 4px}input,button{display:block;font:inherit;width:100%;padding:12px;border-radius:13px;border:1px solid #bad7cc}
+input{background:#f5faf8}button{font-weight:bold;cursor:pointer;background:#077865;color:white;border:0;margin:20px auto 13px;box-shadow:0 4px 0 #005747}
+button:hover{background:#088774}a{color:#07695a}.warning{background:#fff1df;border-radius:12px;padding:12px;color:#88411e}
+aside{border-left:4px solid #f7c062;background:#fff8e7;border-radius:3px 10px 10px 3px;padding:10px 15px;font-size:14px}footer{text-align:center;font-size:14px}
+</style>
+<main>
+<b>Elvin小镇　·　教师设置</b>
+<h1>让艾文听懂孩子的讲法</h1>
+<p>使用 DeepSeek Flash 生成追问、试讲和专家提示，也可辅助备课、推荐课堂题和分析讲解。</p>
+<!--feedback-->
+<form method="post" action="/connect" autocomplete="off">
+<label for="key">DeepSeek API 密钥</label>
+<input type="password" id="key" name="key" placeholder="在本机粘贴新密钥" data-key-field maxlength="164" autocomplete="off" spellcheck="false">
+<!--env-->
+<p><small>密钥在本机服务内存中使用，验证时发往 DeepSeek。请勿让浏览器保存密钥。未配置环境变量时，重启服务后需重新输入。</small></p>
+<aside>连接测试会发送一道虚构的加法题。对话发送当前任务、最近十条相关文字与教具操作。教师打开完成情况后会自动评阅新增或更新的讲解，每份最多发送本课 30 条对话文字，含艾文追问与专家提示。教师推荐题发送本课统计数，综合分析另附求助层级及课堂数值是否正确。调用消耗 API 额度，请用匿名示例。本机听写在这台电脑上处理，浏览器听写可能使用在线语音服务。照片、黑板图和录音附件留在本机。</aside>
+<button type="submit">测试并连接 DeepSeek　→</button>
+</form>
+<footer><a href="/">返回Elvin小镇</a></footer>
+</main></html>

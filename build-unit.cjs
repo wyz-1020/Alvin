@@ -1,10 +1,13 @@
 // Run with Node from this folder. All assets stay local.
 const fs=require('fs'),assert=require('node:assert/strict')
 const read=file=>fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'')
-const scripts=['town.js','course.js','diagrams.js','unit.js','app.js']
+const scripts=['town.js','course.js','diagrams.js','unit.js','dialogue.js','teaching.js','teaching-tools.js','ink-weights.js','ink.js','model-chat.js','voice.js','verification.js','teacher.js','rubric.js','town-points.js','town-view.js','town-report.js','class-sync.js','app.js']
 const {UNIT,weeks,unitDiagram}=Function(read('course.js')+'\n'+read('diagrams.js')+'\nreturn {UNIT,weeks,unitDiagram}')()
 const write=(file,data)=>fs.writeFileSync(file,data,'utf8')
 const pad=i=>String(i).padStart(2,'0')
+const {verification,followupChecks}=require('./verification.js')
+const extraChecks=[5*7-4,4,8*5,200*150/10000,3*100-80,14*6/2,8*5/2,16*5/2,36*2/(5+7),8*6-4*3/2,(8+6/2)*2,12-(12-3+1),360/60,48/2/4,(8/2)*(9/3),20*12*2,8*4/2+(4+6)*4/2,15/3*6,4*8*6,24*3*2]
+assert.equal(followupChecks.length,UNIT.length)
 const answers=[5*3-2,Math.sqrt(25-9),10*4,300*200/1e4,2*1e6/1e4,8*5/2,10*6/2,(4+10)*3/2,24*2/12,10*6-4*2,12+6/2,12-(12-1),360-3*108,5*3*2,6*6/4,12*6,6*2/2+12*2/2,72/(2*1),36*5,24*12/2]
 const checks=[4*6-3,8,9*6,1e4/(50*25),400/100,12*3/2,9*4/2-9*4/2,(5+9)*4/2,40*2/16,9*7-3*2,18+8/2,10-(10-2),360/120,4*4*2,6*8/4,16*8,8*3/2+10*2/2,12*4/2,4*6*7,(5*3)*(4*3)]
 assert.equal(UNIT.length,20)
@@ -14,6 +17,9 @@ UNIT.forEach((c,i)=>{
  assert.equal(c.week,Math.ceil(c.id/5))
  assert.equal(c.answer,answers[i])
  assert.equal(c.result,checks[i])
+ const extra=verification(c,1)
+ assert.equal(extra.result,extraChecks[i])
+ assert.ok(extra.check&&extra.check!==c.check&&extra.measure&&extra.review)
  assert.notEqual(c.answer,c.wrong)
  assert.ok(Object.values(c).every(v=>v!=null&&String(v).trim()!==''||Array.isArray(v)))
  for(const p of c.pre){
@@ -56,7 +62,7 @@ const logbook=[
  ['验收记录','圈出一组四格图案，标出平移方向。请同伴指出两块共边的砖，说明有没有空隙或重叠。'],
  ['回顾与迁移','我最初以为 ____________________，后来用 ____________________ 检查。若底和高都翻倍，需要 ______ 块砖。请在背面画出理由。']
 ]
-const pack={title:'艾文小镇 · 多边形的面积与有趣的密铺',version:1,source,weeks,aims,protocol,lab,logbook,lessons:UNIT}
+const pack={title:'Elvin小镇 · 多边形的面积与有趣的密铺',version:1,source,weeks,aims,protocol,lab,logbook,lessons:UNIT}
 write('Alvin-course.json',JSON.stringify(pack,null,2))
 const items=c=>[
  ['教学目标',c.goal],['艾文来问',c.ask],['今日任务',c.task],['参考解法',(c.id===11?'约 ':'')+c.answer+' '+c.unit+'。'+c.solution],
@@ -75,7 +81,7 @@ let md='# '+pack.title+'\n\n'+source+'\n\n## 一个月的委托\n\n'+list(aims)+
 for(const c of UNIT)md+='\n\n## '+pad(c.id)+'　'+c.name+'\n\n第 '+c.week+' 周 · '+c.place+' · '+c.source+' · 先修 '+before(c)+'\n\n'+list(items(c))
 write('Alvin-guide.md',md+'\n')
 const pages=[]
-const sheet=(category,title,body)=>pages.push('<article><header>ALVIN　/　艾文小镇　　·　　'+category+'<span>五年级数学　　'+pad(pages.length+1)+'</span></header><h1>'+title+'</h1>'+body+'</article>')
+const sheet=(category,title,body)=>pages.push('<article><header>Elvin小镇　　·　　'+category+'<span>五年级数学　　'+pad(pages.length+1)+'</span></header><h1>'+title+'</h1>'+body+'</article>')
 const section=(rows)=>rows.map(([h,t])=>'<div class="line"><b>'+h+'</b><div>'+t+'</div></div>').join('')
 const matrix=(head,rows)=>'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 sheet('教师用书','多边形的面积与有趣的密铺','<div class="intro">'+source+'</div>'+section(aims)+'<h2>阅读顺序</h2>02　知识图谱　　03–04　错误与追问　　05　学习证据　　06　密铺活动<br>07　可剪教具　　08　项目记录单　　09–28　逐课备课卡')
@@ -87,12 +93,12 @@ const poly=(count,x,y,len)=>'<polygon points="'+Array.from({length:count},(_,i)=
 sheet('学生材料　/　按需复印','沿实线剪下，试一试能怎样拼','<p>先把同一种图形的角围住一点，看看有空隙还是有重叠。换一种形状，再向外多拼一排。</p><svg viewBox="0 0 620 630" fill="none" stroke="#30595c" stroke-width="1.5">'+[3,4,5,6].map((n,j)=>Array.from({length:[6,4,4,4][j]},(_,i)=>poly(n,72+i*(j?154:95),55+j*125,j===3?65:77)).join('')).join('')+Array.from({length:4},(_,i)=>'<path d="M'+(6+i*154)+' 617l28 -95 109 95Z"/>').join('')+'</svg><h2>我的发现</h2><p>我用 __________ 形，拿 ______ 个角围住一点，共 ______ 度。</p><p>两张相同的三角形可以拼成 __________ 形。我把其中一张 ____________________ 。</p>')
 sheet('学生材料　/　项目记录单','请验收我和艾文的梦想广场','<p>小老师 ____________　　同伴 ____________　　日期 ______________</p><div class="intro">平行四边形广场底 12 米、高 6 米、斜边 7.5 米。外侧三角花台底 6 米、高 2 米，梯形花台两底 4 米和 8 米、高 2 米，两座花台互不重叠。地砖与广场相似且同向，底 2 米、高 1 米，每块 5 元。</div>'+section(logbook.slice(0,3))+'<svg viewBox="0 0 550 210" fill="none" stroke="#467374" stroke-width="1"><g transform="matrix(48 0 -18 24 185 25)">'+Array.from({length:36},(_,i)=>'<rect x="'+i%6+'" y="'+Math.floor(i/6)+'" width="1" height="1" vector-effect="non-scaling-stroke"/>').join('')+'</g></svg>'+section(logbook.slice(3)))
 for(const c of UNIT)sheet('第 '+c.week+' 周　/　'+weeks[c.week-1],pad(c.id)+'　'+c.name,'<p class="tag">'+c.place+'　·　'+c.source+'　·　先修 '+before(c)+'</p><div class="intro">'+c.goal+'</div><div class="task">'+unitDiagram(c.id)+'<div><b>艾文来问</b><p>'+c.ask+'</p>'+c.task+'</div></div>'+section(items(c).slice(3)))
-write('Alvin-guide.html','<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>艾文小镇 · 五年级数学教学资源</title><style>'+
+write('Alvin-guide.html','<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Elvin小镇 · 五年级数学教学资源</title><style>'+
  '@page{size:A4;margin:0}*{box-sizing:border-box}body{background:#f0f6f4;margin:0;color:#203e42;font:15px/1.65 "Microsoft YaHei",sans-serif}article{width:210mm;min-height:296mm;padding:15mm 16mm;margin:16px auto;background:white;break-after:page}article:last-child{break-after:auto}header,span,b,.tag{color:#087565}header{border-bottom:2px solid #198571;padding:0 0 12px;font-weight:bold;font-size:14px}span{float:right}h1{font-size:28px;margin:16px 0 12px}h2{font-size:20px;margin:20px 0 6px}p{margin:7px 0 12px}.intro{background:#edf8f2;padding:14px;border-left:4px solid #148771;margin:14px 0}.line{display:grid;grid-template-columns:120px 1fr;gap:10px;border-bottom:1px solid #dae6e3;padding:10px 0}.task{display:grid;grid-template-columns:48% 1fr;align-items:center;gap:16px;margin:16px 0}table{border-collapse:collapse;font-size:13px;line-height:1.38;width:100%}td,th{border:1px solid #c6dcd4;text-align:left;padding:4px 6px}th{background:#dff5eb}td:first-child{width:21%;color:#0a6b61}td:nth-child(2),td:nth-child(3){min-width:68px}svg{width:100%;display:block}hr{border:0;border-top:1px solid #c4dcd4;margin-top:22px}@media print{body{background:white;print-color-adjust:exact}article{margin:0;min-height:0}}@media screen and (max-width:800px){article{width:auto;padding:18px;min-height:0}.task{display:block}.line{grid-template-columns:1fr}td,th{padding:3px}td:nth-child(2),td:nth-child(3){min-width:0}}'+
 '</style><body>'+pages.join('')+'</body></html>')
-console.log(UNIT.length+' lessons, 40 numeric checks, '+pages.length+' printable sheets, all prerequisites verified')
+console.log(UNIT.length+' lessons, 60 numeric checks, '+pages.length+' printable sheets, all prerequisites verified')
 const pupil=UNIT.map(c=>`<article>
- <header>ALVIN　/　艾文小镇　　·　　第 ${c.week} 周　${weeks[c.week-1]}<span>小老师 ____________　日期 ____________</span></header>
+ <header>Elvin小镇　　·　　第 ${c.week} 周　${weeks[c.week-1]}<span>小老师 ____________　日期 ____________</span></header>
  <h1>${pad(c.id)}　${c.name}</h1>
  <div class="intro"><b>艾文想问你　</b>${c.ask}</div>
  <div class="task">${c.id===19?unitDiagram(18).replace('#ffda82','#fbfdfb'):unitDiagram(c.id)}<div>${c.task}<p><b>我算出　</b> _________ ${c.unit}</p></div></div>
@@ -116,5 +122,5 @@ for(let i=1;i<=25;i++)assets['walk'+i]=asset('walk/'+String(i).padStart(2,'0'))
 const app=read('app.js').replace('src="assets/alvin.png"','src="${images.alvin}"')
 const town=read('town.js').replace(/function stepSources\(\)\{[\s\S]*?\n\}/,"function stepSources(){return Array.from({length:25},(_,i)=>images['walk'+(i+1)])}").replace('src="assets/motion-bg.png"','src="${images[\'motion-bg\']}"').replace('"assets/\'+(mood?', '"\'+images[mood?').replace("'alvin')+'.png", "'alvin']+'")
 if((app+town).includes('assets/'))throw Error('asset paths left')
-const html=read('index.html').replace('<link rel="stylesheet" href="unit.css">','').replace(/<link rel=.*?>/,()=>'<style>'+read('style.css')+'\n'+read('unit.css')+'</style>').replace(/<script src=.*/,()=>'<script>const images='+JSON.stringify(assets)+';<\/script>\n<script>'+[town,read('course.js'),read('diagrams.js'),read('unit.js')].join('\n')+'<\/script>\n<script>'+app+'<\/script>')
+const html=read('index.html').replace('<link rel="stylesheet" href="teaching.css">','').replace('<link rel="stylesheet" href="unit.css">','').replace(/<link rel=.*?>/,()=>'<style>'+read('style.css')+'\n'+read('unit.css')+'\n'+read('teaching.css')+'</style>').replace(/<script src=.*/,()=>'<script>const images='+JSON.stringify(assets)+';<\/script>\n<script>'+[town,read('course.js'),...scripts.slice(2,-1).map(read)].join('\n')+'<\/script>\n<script>'+app+'<\/script>')
 fs.writeFileSync('Alvin-Unit.html',html);console.log(html.length)
